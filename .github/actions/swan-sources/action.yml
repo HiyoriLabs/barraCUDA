@@ -1,0 +1,50 @@
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The SWAN 41.51 sources that every build with the reference needs: the
+# tarball named in third_party/sources.json, cached under its SHA-256, checked
+# against it and extracted to $RUNNER_TEMP/swan.
+name: SWAN sources
+description: Fetch, check and extract the pinned SWAN 41.51 tarball into $RUNNER_TEMP/swan.
+
+runs:
+  using: composite
+  steps:
+    - name: Read the SWAN source pin
+      id: pin
+      shell: bash
+      run: |
+        python3 - >> "$GITHUB_OUTPUT" <<'PY'
+        import json
+        swan = json.load(open("third_party/sources.json"))["swan"]
+        print(f"url={swan['url']}")
+        print(f"sha256={swan['sha256']}")
+        PY
+
+    - name: Restore the SWAN tarball
+      id: tarball
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/upstream
+        key: swan-${{ steps.pin.outputs.sha256 }}
+
+    - name: Download the SWAN tarball
+      if: steps.tarball.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        URL: ${{ steps.pin.outputs.url }}
+      run: |
+        mkdir -p "$RUNNER_TEMP/upstream"
+        curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+          --output "$RUNNER_TEMP/upstream/swan.tar.gz" "$URL"
+
+    - name: Check and extract the SWAN sources
+      shell: bash
+      env:
+        SHA256: ${{ steps.pin.outputs.sha256 }}
+      run: |
+        echo "$SHA256  $RUNNER_TEMP/upstream/swan.tar.gz" | sha256sum --check --strict
+        mkdir "$RUNNER_TEMP/swan"
+        tar -xzf "$RUNNER_TEMP/upstream/swan.tar.gz" -C "$RUNNER_TEMP/swan" --strip-components=1

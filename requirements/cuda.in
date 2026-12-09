@@ -1,0 +1,7 @@
+# The CUDA toolkit from NVIDIA's PyPI wheels: nvcc, the runtime and CCCL.
+#
+# The CUDA 12 wheels ship ptxas but not nvcc, so they cannot compile .cu
+# files; the CUDA 13 wheels are a complete toolkit. They install it under
+# site-packages/nvidia/cu13, which tools/bootstrap.py exports as
+# CUDAToolkit_ROOT. Running it needs an NVIDIA driver that supports CUDA 13.
+cuda-toolkit[nvcc,cccl]==13.5.0

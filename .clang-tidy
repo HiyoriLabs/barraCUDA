@@ -1,0 +1,47 @@
+# Static analysis for src/ and tests/. A check earns its place by finding
+# defects, not by having an opinion about style.
+#
+# Left out:
+#
+#   modernize-*, readability-*, google-*, llvm-*
+#       Style. clang-format owns formatting, and review owns the rest.
+#   cppcoreguidelines-pro-*
+#       Bans the pointer arithmetic and plain arrays that ported Fortran
+#       array code needs.
+#   fuchsia-*, altera-*
+#       Rules for other code bases and for OpenCL.
+#
+# Turned off below:
+#
+#   bugprone-easily-swappable-parameters
+#       Ported routines keep SWAN's argument lists, which are long runs of
+#       arrays of one type.
+#   bugprone-narrowing-conversions
+#       -Wfloat-conversion and -Wdouble-promotion already report the
+#       conversions that matter for parity.
+#   misc-non-private-member-variables-in-classes
+#       Model state and test fixtures are plain data on purpose.
+#   misc-include-cleaner
+#       Asks for an include per symbol, which umbrella headers such as
+#       cuda_runtime.h and gtest.h do not suit.
+#   cert-err58-cpp
+#       GoogleTest's TEST macro registers each test in a static.
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  cert-*,
+  misc-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+  -cert-err58-cpp
+
+# Our own headers only. GoogleTest and CUDA come in as system headers, which
+# clang-tidy skips.
+HeaderFilterRegex: '.*'
+
+WarningsAsErrors: '*'
+
+FormatStyle: file

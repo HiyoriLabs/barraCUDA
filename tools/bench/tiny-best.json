@@ -1,0 +1,43 @@
+{
+ "workload": "ensemble",
+ "size": "tiny",
+ "note": "Checks --select-from on --size tiny inputs, from tiny.json's records. Not a timing.",
+ "reps": 1,
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 2
+    }
+   ],
+   "family": ""
+  },
+  {
+   "name": "serial-best",
+   "best_of": "serial",
+   "rank": 1
+  },
+  {
+   "name": "omp-best",
+   "best_of": "omp",
+   "rank": 1
+  },
+  {
+   "name": "mpi-best",
+   "best_of": "mpi",
+   "rank": 1
+  },
+  {
+   "name": "gpu-best",
+   "best_of": "gpu",
+   "rank": 1
+  },
+  {
+   "name": "hybrid-best",
+   "best_of": "hybrid",
+   "rank": 1
+  }
+ ]
+}

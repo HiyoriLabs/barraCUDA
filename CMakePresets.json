@@ -1,0 +1,311 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "cpu",
+      "hidden": true,
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/cpu/${presetName}"
+    },
+    {
+      "name": "cuda",
+      "hidden": true,
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/cuda/${presetName}",
+      "cacheVariables": {
+        "BARRACUDA_CUDA": "ON",
+        "CMAKE_CUDA_ARCHITECTURES": "75-real;80-real;89-real;90"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug, CPU only",
+      "inherits": "cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "cpu-release",
+      "displayName": "Release, CPU only",
+      "inherits": "cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "coverage",
+      "displayName": "Debug with gcov coverage, CPU only",
+      "inherits": "cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "--coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "--coverage"
+      }
+    },
+    {
+      "name": "sanitize",
+      "displayName": "Debug at -O2 with AddressSanitizer and UBSan, CPU only",
+      "inherits": "cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-O2 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wno-error=maybe-uninitialized -Wno-error=array-bounds",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release with the CUDA backend",
+      "inherits": "cuda",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "cuda-coverage",
+      "displayName": "Debug with gcov coverage of the host code, with the CUDA backend for this machine's GPU",
+      "inherits": "cuda",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CUDA_ARCHITECTURES": "native",
+        "BARRACUDA_CUDA_COVERAGE": "ON",
+        "CMAKE_CXX_FLAGS": "--coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "--coverage"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "cpu-release",
+      "configurePreset": "cpu-release"
+    },
+    {
+      "name": "coverage",
+      "configurePreset": "coverage"
+    },
+    {
+      "name": "sanitize",
+      "configurePreset": "sanitize"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "cuda-coverage",
+      "configurePreset": "cuda-coverage"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "unit",
+      "displayName": "Unit tests, debug build",
+      "inherits": "base",
+      "configurePreset": "debug",
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
+    },
+    {
+      "name": "integration",
+      "displayName": "Integration tests, debug build",
+      "inherits": "base",
+      "configurePreset": "debug",
+      "filter": {
+        "include": {
+          "label": "^integration$"
+        }
+      }
+    },
+    {
+      "name": "cpu-release",
+      "displayName": "Every test, CPU release build",
+      "inherits": "base",
+      "configurePreset": "cpu-release"
+    },
+    {
+      "name": "coverage",
+      "displayName": "Unit and integration tests, coverage build",
+      "inherits": "base",
+      "configurePreset": "coverage"
+    },
+    {
+      "name": "sanitize",
+      "displayName": "Unit and integration tests, sanitizer build",
+      "inherits": "base",
+      "configurePreset": "sanitize",
+      "environment": {
+        "ASAN_OPTIONS": "max_malloc_fill_size=0",
+        "LSAN_OPTIONS": "suppressions=${sourceDir}/tests/sanitize/lsan.supp:print_suppressions=0",
+        "UBSAN_OPTIONS": "print_stacktrace=1"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Unit and integration tests, release build",
+      "inherits": "base",
+      "configurePreset": "release",
+      "filter": {
+        "exclude": {
+          "label": "^gpu$"
+        }
+      }
+    },
+    {
+      "name": "gpu",
+      "displayName": "GPU tests, release build (needs a GPU)",
+      "inherits": "base",
+      "configurePreset": "release",
+      "filter": {
+        "include": {
+          "label": "^gpu$"
+        }
+      }
+    },
+    {
+      "name": "cuda-coverage",
+      "displayName": "Unit, integration and GPU tests, CUDA coverage build (needs a GPU)",
+      "inherits": "base",
+      "configurePreset": "cuda-coverage"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "debug"
+        },
+        {
+          "type": "build",
+          "name": "debug"
+        },
+        {
+          "type": "test",
+          "name": "unit"
+        },
+        {
+          "type": "test",
+          "name": "integration"
+        }
+      ]
+    },
+    {
+      "name": "cpu-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "cpu-release"
+        },
+        {
+          "type": "build",
+          "name": "cpu-release"
+        },
+        {
+          "type": "test",
+          "name": "cpu-release"
+        }
+      ]
+    },
+    {
+      "name": "coverage",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "coverage"
+        },
+        {
+          "type": "build",
+          "name": "coverage"
+        },
+        {
+          "type": "test",
+          "name": "coverage"
+        }
+      ]
+    },
+    {
+      "name": "sanitize",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "sanitize"
+        },
+        {
+          "type": "build",
+          "name": "sanitize"
+        },
+        {
+          "type": "test",
+          "name": "sanitize"
+        }
+      ]
+    },
+    {
+      "name": "release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "release"
+        },
+        {
+          "type": "build",
+          "name": "release"
+        },
+        {
+          "type": "test",
+          "name": "release"
+        }
+      ]
+    },
+    {
+      "name": "cuda-coverage",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "cuda-coverage"
+        },
+        {
+          "type": "build",
+          "name": "cuda-coverage"
+        },
+        {
+          "type": "test",
+          "name": "cuda-coverage"
+        }
+      ]
+    }
+  ]
+}

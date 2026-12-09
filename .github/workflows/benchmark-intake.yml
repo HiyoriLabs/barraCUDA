@@ -1,0 +1,52 @@
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Adds each community benchmark result that an issue submits to the README's
+# by-GPU chart and table, through one pull request that the owner merges.
+# tools/benchmark_intake.py rebuilds that pull request from main and every
+# open issue with a Results JSON heading, the form's, whose result passes
+# perf_chart.check, then comments on the issue. It reads the issue from the
+# event's file, never from an expression in a run line, and runs nothing
+# that the issue holds.
+# See "The benchmark intake" in docs/DEVELOPING.md.
+name: benchmark-intake
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions: {}
+
+# One run at a time, and only the newest waiting: each rebuilds from every
+# open submission, so a waiting run that a newer one replaces loses no result.
+concurrency:
+  group: benchmark-intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    # Only on submissions, by the form's heading rather than its label, which
+    # GitHub drops when gh files the issue for someone who can't write to the
+    # repository. Private copies skip it; run the intake locally there
+    # (docs/DEVELOPING.md).
+    if: ${{ !github.event.repository.private && contains(github.event.issue.body, '### Results JSON') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the pending branch
+      issues: write # comment on the issue
+      pull-requests: write # open, update or close the pull request
+    steps:
+      # Keeps the token in the checkout's Git configuration, for the push.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Rebuild the pull request and comment on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: python3 tools/benchmark_intake.py event

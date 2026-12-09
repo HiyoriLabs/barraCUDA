@@ -1,0 +1,5 @@
+# C++ host tooling from PyPI: coverage reports, formatting and static analysis.
+# GCC, CMake and Ninja come from the host or the toolchain container.
+gcovr==8.6
+clang-format==22.1.8
+clang-tidy==20.1.0

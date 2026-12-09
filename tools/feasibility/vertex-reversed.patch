@@ -1,0 +1,26 @@
+--- a/SwanVertlist.f90
++++ b/SwanVertlist.f90
+@@ -377,6 +377,23 @@
+        deallocate(fill)
+        !
+     enddo
++    !
++    ! vertex-order experiment: visit the vertices of each front, which is one graph
++    ! level (nlpf = 1), in the reverse of SWAN's order
++    !
++    do swpdir = 1, nsweep
++       do ifront = 1, nfront(swpdir)
++          j = fptr(ifront,swpdir)
++          k = fptr(ifront+1,swpdir) - 1
++          do while ( j < k )
++             itmp            = flist(j,swpdir)
++             flist(j,swpdir) = flist(k,swpdir)
++             flist(k,swpdir) = itmp
++             j = j + 1
++             k = k - 1
++          enddo
++       enddo
++    enddo
+ !FXFRO    ! first, determine number of threads
+ !FXFRO    !
+ !FXFRO    nth = 1

@@ -1,0 +1,19 @@
+{
+  "name": "BarraCUDA",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "hostRequirements": {
+    "gpu": "optional"
+  },
+  "remoteUser": "1000",
+  "updateRemoteUserUID": false,
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/barraCUDA,type=bind",
+  "workspaceFolder": "/workspaces/barraCUDA",
+  "mounts": [
+    "source=barracuda-${devcontainerId}-venv,target=/workspaces/barraCUDA/.venv,type=volume",
+    "source=barracuda-${devcontainerId}-build,target=/workspaces/barraCUDA/build,type=volume"
+  ],
+  "postCreateCommand": "python3 tools/bootstrap.py setup && git config core.hooksPath tools/hooks"
+}

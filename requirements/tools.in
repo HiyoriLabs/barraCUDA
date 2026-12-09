@@ -1,0 +1,12 @@
+# Python tooling for hooks, linting, type checks, tests and locks.
+#
+# Pin exact versions: a formatter or linter that floats can fail CI on a
+# commit that changed nothing. tools/lock_python.py turns this file into the
+# hash-locked requirements/tools.txt.
+uv==0.13.10
+ruff==0.17.6
+mypy==2.4.1
+pre-commit==4.7.0
+pre-commit-hooks==6.0.0
+pytest==9.2.0
+coverage==7.17.5

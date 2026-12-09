@@ -1,0 +1,77 @@
+{
+ "workload": "large",
+ "size": "tiny",
+ "note": "Checks the single-run harness on --size tiny inputs. Not a timing.",
+ "unit": "job",
+ "reps": 2,
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 1
+    }
+   ],
+   "family": ""
+  },
+  {
+   "name": "omp-2",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 2,
+     "bind": "close"
+    }
+   ],
+   "family": "omp"
+  },
+  {
+   "name": "mpi-2",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi"
+  },
+  {
+   "name": "mpi-jac-2",
+   "pools": [
+    {
+     "program": "swan-mpi-jac",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi-jac"
+  },
+  {
+   "name": "bcuda-cpu",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 1
+    }
+   ],
+   "family": "bcuda-cpu"
+  },
+  {
+   "name": "gpu",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 1
+    }
+   ],
+   "family": "gpu"
+  }
+ ]
+}

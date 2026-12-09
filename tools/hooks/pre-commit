@@ -1,0 +1,17 @@
+#!/bin/sh
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Git runs this before each commit once the clone points at this directory:
+#
+#     git config core.hooksPath tools/hooks
+#
+# It runs the commit checks in .pre-commit-config.yaml with the pinned
+# pre-commit from the tools component. `pre-commit install` would write one
+# hook into .git/hooks, shared by every worktree and tied to the .venv it was
+# installed from. A committed hook runs in each worktree with that worktree's
+# .venv. hook-impl is the command that pre-commit's own installed hooks run.
+exec python3 tools/bootstrap.py run --component tools -- \
+  pre-commit hook-impl --config=.pre-commit-config.yaml --hook-type=pre-commit -- "$@"

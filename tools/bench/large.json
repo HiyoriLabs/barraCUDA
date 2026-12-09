@@ -1,0 +1,85 @@
+{
+ "workload": "large",
+ "note": "Stage 2 of the single large simulation: the best OpenMP and MPI runs of large-tune.json (--select-from its records), three times each, the serial reference once at s08 and s10. Block Jacobi runs in stage 1 only.",
+ "unit": "job",
+ "reps": 3,
+ "cooldown": {
+  "cpu_c": 65,
+  "gpu_c": 60,
+  "max_wait": 120
+ },
+ "baseline": [
+  "swan",
+  "swan-big"
+ ],
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 1
+    }
+   ],
+   "family": "",
+   "jobs": [
+    "s01",
+    "s02",
+    "s02-conv",
+    "s04"
+   ]
+  },
+  {
+   "name": "swan-big",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 1
+    }
+   ],
+   "family": "",
+   "jobs": [
+    "s08",
+    "s10"
+   ],
+   "reps": 1,
+   "note": "the serial reference once where a run takes ten minutes or more"
+  },
+  {
+   "name": "omp-best",
+   "best_of": "omp",
+   "rank": 1
+  },
+  {
+   "name": "mpi-best",
+   "best_of": "mpi",
+   "rank": 1
+  },
+  {
+   "name": "bcuda-cpu",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 1
+    }
+   ],
+   "family": "bcuda-cpu",
+   "jobs": [
+    "s01",
+    "s02",
+    "s02-conv",
+    "s04"
+   ]
+  },
+  {
+   "name": "gpu",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 1
+    }
+   ],
+   "family": "gpu"
+  }
+ ]
+}

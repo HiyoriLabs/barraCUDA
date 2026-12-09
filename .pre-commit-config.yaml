@@ -1,0 +1,106 @@
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Checks that the Git hooks in tools/hooks/ run before each commit and push.
+# See "Git hooks" in docs/DEVELOPING.md.
+#
+# Every hook runs a tool already pinned and hash-locked in requirements/, from
+# .venv. `language: unsupported`, pre-commit's new name for `system`, runs the
+# entry as written. An upstream `repo:` entry would pin each tool a second
+# time, and the two pins would drift apart.
+
+default_stages: [pre-commit]
+
+repos:
+  - repo: local
+    hooks:
+      # From pre-commit-hooks: checks that no other tool here makes.
+      - id: check-added-large-files
+        name: no large files
+        entry: check-added-large-files --maxkb=2048
+        language: unsupported
+      - id: check-case-conflict
+        name: no file names that differ only in case
+        entry: check-case-conflict
+        language: unsupported
+      - id: check-merge-conflict
+        name: no merge conflict markers
+        entry: check-merge-conflict
+        language: unsupported
+        types: [text]
+      - id: check-executables-have-shebangs
+        name: executables have shebangs
+        entry: check-executables-have-shebangs
+        language: unsupported
+        types: [text, executable]
+      - id: check-shebang-scripts-are-executable
+        name: scripts with shebangs are executable
+        entry: check-shebang-scripts-are-executable
+        language: unsupported
+        types: [text]
+      - id: check-yaml
+        name: YAML parses
+        entry: check-yaml
+        language: unsupported
+        types: [yaml]
+
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --force-exclude
+        language: unsupported
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --force-exclude
+        language: unsupported
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        # tools/bench.py and community_bench.py run in the Linux toolchain
+        # container; type-check their platform APIs against that target.
+        entry: mypy --platform linux
+        language: unsupported
+        files: ^(tools/.*\.py|pyproject\.toml)$
+        pass_filenames: false
+      - id: clang-format
+        name: clang-format
+        entry: python3 tools/bootstrap.py run --component cpu -- clang-format -i
+        language: unsupported
+        types_or: [c++, cuda]
+        # Vendored upstream code stays exactly as upstream wrote it.
+        exclude: ^third_party/
+        # One batch at a time: parallel batches would set the component up
+        # concurrently on first use.
+        require_serial: true
+      - id: pytest
+        name: tools tests
+        entry: pytest -q
+        language: unsupported
+        files: ^(tools/|requirements/|pyproject\.toml$|\.python-version$|\.gcc-version$)
+        pass_filenames: false
+
+      - id: cpu-workflow
+        name: cpu build and tests (debug workflow)
+        entry: python3 tools/bootstrap.py run --component cpu -- cmake --workflow --preset debug
+        language: unsupported
+        files: ^(src/|tests/|CMakeLists\.txt$|CMakePresets\.json$)
+        pass_filenames: false
+        stages: [pre-push]
+      # Runs after cpu-workflow, which writes the compile commands it reads.
+      # Code under backend/cuda and tests/gpu compiles only in the CUDA build;
+      # ci.yml's cuda job checks it against that build's compile commands.
+      # tools/branch_files.py drops the files that match origin/main, such as
+      # those a merge of main brought in. Their own branches' pushes checked
+      # them.
+      - id: clang-tidy
+        name: clang-tidy
+        entry: >-
+          python3 tools/branch_files.py
+          python3 tools/bootstrap.py run --component cpu -- clang-tidy -p build/cpu/debug --quiet --
+        language: unsupported
+        files: \.cpp$
+        exclude: (/backend/cuda/|^tests/gpu/)
+        require_serial: true
+        stages: [pre-push]

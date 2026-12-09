@@ -1,0 +1,88 @@
+BarraCUDA
+Copyright (C) 2026 Hiyori Labs
+
+BarraCUDA is written by Christopher Guagliano at Hiyori Labs
+(https://hiyorilabs.com). Tyler Amend ran the study that started it.
+Michael Lovisa is a driving force behind Hiyori Labs and our various
+partnerships.
+
+BarraCUDA is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE for the full text.
+
+
+SWAN
+----
+
+BarraCUDA ports SWAN 41.51 (Simulating WAves Nearshore), the third-generation
+spectral wave model developed and maintained by Delft University of
+Technology, from Fortran to C++ and CUDA. It is a derivative work of SWAN.
+
+SWAN is copyright Delft University of Technology and is licensed under the
+GNU General Public License, version 3 or (at your option) any later version.
+https://swanmodel.sourceforge.io/
+
+tests/corpus/upstream/ holds input files from SWAN's published test cases,
+copyright Delft University of Technology.
+
+Not ported: SWAN's NetCDF modules agioncmd.ftn90 and nctablemd.ftn90, written
+at BMT ARGOSS. nctablemd.ftn90 reads "copyright 2009 bmtargoss / no
+unauthorized use without permission"; agioncmd.ftn90 carried the same notice
+up to SWAN 41.20. Their port waits until their licence is clarified.
+
+BarraCUDA is an independent project. It is not affiliated with or endorsed by
+Delft University of Technology or NVIDIA. CUDA is a trademark of NVIDIA
+Corporation.
+
+
+libgfortran
+-----------
+
+The Fortran I/O runtime in src/fortran/ reproduces the output of GNU
+Fortran's runtime library byte for byte, and to do so translates parts of
+libgfortran 14.2 (io/ and runtime/) to C++.
+
+libgfortran is copyright the Free Software Foundation, Inc., and is licensed
+under the GNU General Public License, version 3 or (at your option) any later
+version, with the GCC Runtime Library Exception, version 3.1.
+https://gcc.gnu.org/
+
+
+FFTPACK 5.1
+-----------
+
+src/service/ ports the two-dimensional complex FFT of FFTPACK 5.1 (CFFT2I,
+CFFT2F, CFFT2B and the routines they call) from fftpack51.ftn90, the FORTRAN
+90 version of FFTPACK 5.1 that SWAN 41.51 distributes.
+
+FFTPACK 5.1 is copyright (C) 1995-2004 the Scientific Computing Division,
+University Corporation for Atmospheric Research. Paul Swarztrauber and Richard
+Valent wrote the original FORTRAN 77 version, and John Burkardt the FORTRAN 90
+version. It is licensed under the GNU General Public License.
+
+
+CORE-MATH
+---------
+
+BarraCUDA's math functions are correctly rounded, so the host and the GPU
+compute them alike. The transcendental ones come from the CORE-MATH project
+(https://core-math.gitlabpages.inria.fr/): third_party/core-math/ holds
+unmodified source files from CORE-MATH commit
+d4f457c7e66216e6bb85ca6a60bb4ebba17420e0. src/mathlib/core_math_device.patch
+adapts those files for the GPU, and tests/gpu/mathlib/worst_cases.hpp holds
+inputs from CORE-MATH's lists of worst cases at the same commit.
+
+CORE-MATH is copyright CERN, Inria, Alexei Sibidanov and Paul Zimmermann, as
+each file states, and is licensed under the MIT licence in
+third_party/core-math/LICENSE.
+
+
+Logo
+----
+
+The logo and banner images in docs/brand/ (barracuda-banner.png,
+barracuda-banner-readme.png and source/barracuda-source.png) and the
+conversion script docs/brand/make_logo.py are licensed under
+GPL-3.0-or-later, like the rest of BarraCUDA. docs/brand/PROVENANCE.md records
+how they were made.

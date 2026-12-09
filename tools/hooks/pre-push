@@ -1,0 +1,12 @@
+#!/bin/sh
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Git runs this before each push. See tools/hooks/pre-commit. pre-commit's own
+# pre-push hook checks only the first ref that a push updates, so
+# tools/pre_push.py runs the push checks once over the changes of every ref.
+exec python3 tools/bootstrap.py run --component tools -- \
+  python tools/pre_push.py "$@" -- \
+  pre-commit run --config=.pre-commit-config.yaml --hook-stage pre-push --files

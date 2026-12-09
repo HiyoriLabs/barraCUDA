@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use BarraCUDA, please acknowledge Hiyori Labs for its implementation
+  and cite this software.
+  Please also cite the SWAN model paper listed in references.
+type: software
+title: "BarraCUDA: a bitwise-identical C++/CUDA port of SWAN"
+authors:
+  - name: Hiyori Labs
+    website: "https://hiyorilabs.com"
+  - family-names: Guagliano
+    given-names: Christopher
+repository-code: "https://github.com/HiyoriLabs/barraCUDA"
+url: "https://github.com/HiyoriLabs/barraCUDA"
+license: GPL-3.0-or-later
+keywords:
+  - SWAN
+  - wave modelling
+  - CUDA
+  - coastal forecasting
+references:
+  - type: article
+    title: "A third-generation wave model for coastal regions: 1. Model description and validation"
+    authors:
+      - family-names: Booij
+        given-names: N.
+      - family-names: Ris
+        given-names: R. C.
+      - family-names: Holthuijsen
+        given-names: L. H.
+    journal: "Journal of Geophysical Research: Oceans"
+    year: 1999
+    volume: 104
+    issue: C4
+    start: 7649
+    end: 7666
+    doi: 10.1029/98JC02622

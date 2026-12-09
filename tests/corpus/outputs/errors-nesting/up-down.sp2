@@ -1,0 +1,25 @@
+SWAN   1
+$   Data produced by BarraCUDA outputs corpus
+LOCATIONS                               locations
+     1                                  number of locations
+       0.000000        0.000000
+AFREQ                                   spectral grid
+     3                                  number
+      0.0800
+      0.1000
+      0.1200
+NDIR                                    spectral grid
+     3                                  number
+    240.0000
+    255.0000
+    250.0000
+QUANT
+     1                                  number of quantities in table
+VaDens                                  quantity
+m2/Hz/degr                              unit
+   -0.9900E+02
+FACTOR
+  0.10000000E-03
+   100    200    300
+   200    300    400
+   300    400    500

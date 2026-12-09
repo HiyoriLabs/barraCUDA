@@ -1,0 +1,1418 @@
+{
+  "_comment": "Upstream inputs that tools/upstream_sources.py fetches into the upstream-sources release. The test-case SHA-256s and the CORE-MATH commit are those the release's first run recorded (run 46325827283), since SWAN publishes no checksums. The BlueTopo tile records are copied from the site files of the Hiyori nearshore SWAN study (tools/spikes/nearshore_swan/sites/*.json at badcb9a).",
+  "swan": {
+    "name": "swan4151.tar.gz",
+    "url": "https://swanmodel.sourceforge.io/download/zip/swan4151.tar.gz",
+    "sha256": "325c229f3dde0b812db4ec9ae6fa1cd4086d2109562c389576590ce8f94b26bb"
+  },
+  "core_math": {
+    "repository": "https://gitlab.inria.fr/core-math/core-math.git",
+    "commit": "d4f457c7e66216e6bb85ca6a60bb4ebba17420e0"
+  },
+  "testcases": {
+    "rss": "https://sourceforge.net/projects/swanmodel/rss?path=/testcases&limit=100",
+    "prefix": "/testcases/",
+    "download": "https://downloads.sourceforge.net/project/swanmodel",
+    "sha256": {
+      "f32harin.tar.gz": "ee48900a8ba43cb805228805ba04148ff5ac0eb88b69608313e5d42fcb889e57",
+      "haringvliet.tar.gz": "cf5aabcbf273df1eec4fcc2007a86ffc6d9e30d868d11f7724b248100ba30887",
+      "refrac.tar.gz": "440994427d45a41aa06c9db2089469d8b728f50955ec069282007f1b8b69a7d8",
+      "ring.tar.gz": "185b7abe4f8a4da625f2fd14ad380b6a2c97127cb6bab4fdc4cbf7742f8b7624",
+      "shoal.tar.gz": "6f2cf67d62ac0ebb89d401a50543a9466017a15742e19caa54995e2676430924",
+      "slancur.tar.gz": "60aa535a6ab7394d19197bcd09000b7ec43deef3579966627743cefdb010ec36"
+    }
+  },
+  "bluetopo": {
+    "bucket": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com",
+    "scheme_prefix": "BlueTopo/_BlueTopo_Tile_Scheme/",
+    "sites": {
+      "cocoa-beach-fl": {
+        "tile_scheme": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/_BlueTopo_Tile_Scheme/BlueTopo_Tile_Scheme_20261120_151125.gpkg",
+        "tiles": [
+          {
+            "tile": "BF2HC2KL",
+            "resolution": "8m",
+            "delivered": "2026-08-25 09:57:11",
+            "sha256": "cf6ec69813d98814a80b8fbb56eeade61c2f111d35a151619bdf0309b706d461"
+          },
+          {
+            "tile": "BF2HC2KM",
+            "resolution": "8m",
+            "delivered": "2026-08-25 09:57:33",
+            "sha256": "0728688553c6b8be515c596798d7d7fc459d39c428733cf1c38ec24306295e4a"
+          },
+          {
+            "tile": "BF2HC2KN",
+            "resolution": "8m",
+            "delivered": "2026-08-26 19:43:25",
+            "sha256": "db5d632b42ba3ef58f6da970744b18ffab1c2e8ef282df779ddb3f199fc38b0f"
+          },
+          {
+            "tile": "BH4T457C",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:45:12",
+            "sha256": "8ab63723276460377214433d76f26c92080979f93a6f69be5b3d7350ee9f410d"
+          },
+          {
+            "tile": "BH4T457D",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:35:42",
+            "sha256": "61e1dda1cc84540e3cc328b7d5961edc528591b28b1bb03db53eeb00d99da4ad"
+          },
+          {
+            "tile": "BH4T457F",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:37:23",
+            "sha256": "7e8a1f56463ba04d9c76b8df06d6a37af6bcc2a75366e02736373920f9b6c388"
+          },
+          {
+            "tile": "BH4T457G",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:49:27",
+            "sha256": "295fc24f6172826ebc42e2d7c3441d6efee4070f75c7e66d37f43a544dc82e55"
+          },
+          {
+            "tile": "BH4T457H",
+            "resolution": "4m",
+            "delivered": "2026-11-18 12:21:09",
+            "sha256": "302da9541ca14bd98a4c8c1589855b8487ba4e29e3e222a66b696a91ad94cb41"
+          },
+          {
+            "tile": "BH4T457J",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:19:08",
+            "sha256": "51fa79872ae549212841321b89a483f0e1351683f13d0babd512520d462c6a58"
+          },
+          {
+            "tile": "BH4T457K",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:18:40",
+            "sha256": "8b6d29eac99928c1267a9856d8a650a7f15e2b4fe8e8b5c5eb5fdc9d8e4f756d"
+          },
+          {
+            "tile": "BH4T457L",
+            "resolution": "4m",
+            "delivered": "2026-11-18 12:25:08",
+            "sha256": "faa4d793ec13fa26dbc66194e6e31b1990ebefbad49de2521ddbea7b4ef7fd3b"
+          },
+          {
+            "tile": "BH4T557C",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:46:57",
+            "sha256": "3b6b97d1264cec2971d783d184d02f0fc73d9035a76fa8b7bcac7e1d3eee1998"
+          },
+          {
+            "tile": "BH4T557D",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:57:09",
+            "sha256": "79603da1016efcbd35905a71dc57a5a0f99b7c9d087ddc6febba0037f67c89a7"
+          },
+          {
+            "tile": "BH4T557F",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:38:19",
+            "sha256": "c1f290a9fd7addb4ce3fbf35d8cbd043df01804722c40be3eaefd2f83133e9f8"
+          },
+          {
+            "tile": "BH4T557G",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:53:25",
+            "sha256": "f4eb0bc14392735551d0b4d325ad8b031fe330d33b0649dd19b08cb99d126569"
+          },
+          {
+            "tile": "BH4T557H",
+            "resolution": "4m",
+            "delivered": "2026-11-18 12:23:57",
+            "sha256": "ea92f5997943d5929a451c3cde2792ac8b81e63a1f23c8e49457bb7a79d4b1c8"
+          },
+          {
+            "tile": "BH4T557J",
+            "resolution": "4m",
+            "delivered": "2026-11-18 12:24:31",
+            "sha256": "f4aa363f6a382ed4a509219d03a1393a60d183334d3240047db0ab9c29522aa8"
+          },
+          {
+            "tile": "BH4T557K",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:49:54",
+            "sha256": "ff2dd3c907a090adf381974d2126a42f93520658fdf9f401ce21bb69277cbc97"
+          },
+          {
+            "tile": "BH4T557L",
+            "resolution": "4m",
+            "delivered": "2026-11-18 12:22:08",
+            "sha256": "6ecfc0b70436773f50fa4ab55887948a9977f467db2686ea651e53d95d92bc62"
+          },
+          {
+            "tile": "BH4T657C",
+            "resolution": "4m",
+            "delivered": "2026-08-13 12:13:20",
+            "sha256": "235dd4f240ff0d7892bd071f53082efaf3cf50b71a359926b36c39cd5ecb0ae4"
+          },
+          {
+            "tile": "BH4T657D",
+            "resolution": "4m",
+            "delivered": "2026-08-13 15:53:01",
+            "sha256": "739f7c3b64a62ba71eb824efd1ffad2c6272ab18b34cc7e9a64e2d697e00b13a"
+          },
+          {
+            "tile": "BH4T657F",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:35:46",
+            "sha256": "c721897ee0e37474db5869b1caadec9a63ecdf6c7040d1b210b2b0c876c9dac0"
+          },
+          {
+            "tile": "BH4T657G",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:55:10",
+            "sha256": "141cd23a55a7d5d77a1e26f6c9daeb1d26a360f8570fe18960d43e50927f96b7"
+          },
+          {
+            "tile": "BH4T657H",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:58:56",
+            "sha256": "203d0db40855449184cd9918a396bd4b5664f48e196c765100df65375db7a563"
+          },
+          {
+            "tile": "BH4T657J",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:54:10",
+            "sha256": "7264f873e4e4526f21ab3ad98597957de1cce910aad8f047d811c06b528978d6"
+          },
+          {
+            "tile": "BH4T657K",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:35:32",
+            "sha256": "30c97796bbd7ed5fd67102562e322719339b05c4870381ef5cd21b400bc26897"
+          },
+          {
+            "tile": "BH4T657L",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:56:43",
+            "sha256": "48657c4bda9633af0d52b340dc173982891aca6be7f3d71cc914086d23c2d5fb"
+          },
+          {
+            "tile": "BH4T757C",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:44:40",
+            "sha256": "823db69ad39ff4e6a6760d3b8fdb16c5c39e3318d7f8669650226e60753378bb"
+          },
+          {
+            "tile": "BH4T757D",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:08:38",
+            "sha256": "b06f30745b5d5b8dddc21852fa0e806b3c04df764ffca126d7c0c5344a97d293"
+          },
+          {
+            "tile": "BH4T757F",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:19:05",
+            "sha256": "7b5c9003bfbab20368bfbbd5997a36ed7ff126b75b31ba794da5a666e4047135"
+          },
+          {
+            "tile": "BH4T757G",
+            "resolution": "4m",
+            "delivered": "2026-09-01 18:00:16",
+            "sha256": "c18fe0d7acd893ad9f38fe4791bbab812ee5bf34cf5b1308c4eb16f80b158026"
+          },
+          {
+            "tile": "BH4T757H",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:45:42",
+            "sha256": "8fa9480132dbb7b446a642a248314e7f69ba4a1cafb1cd671419ffe141451566"
+          },
+          {
+            "tile": "BH4T757J",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:54:42",
+            "sha256": "26737cdfccffbab363a9607887a8dd492496e83a5a9bfb75790107e1ca951701"
+          },
+          {
+            "tile": "BH4T757K",
+            "resolution": "4m",
+            "delivered": "2026-08-13 16:20:14",
+            "sha256": "6a05c8e6b88a2f632fae5e3c1ac43b67da1eb5418003016b86612b535221845c"
+          },
+          {
+            "tile": "BH4T757L",
+            "resolution": "4m",
+            "delivered": "2026-08-13 09:16:47",
+            "sha256": "92f2ec2f0f92bf3501f5f0d6828b57e307ef4468f21b25389e9c4bf7e501030b"
+          },
+          {
+            "tile": "BH4T857C",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:39:59",
+            "sha256": "3a66cf06f5ede9939d455d26f1a02a5036315bf955f6b9c63f176f947b180de3"
+          }
+        ]
+      },
+      "del-mar-ca": {
+        "tile_scheme": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/_BlueTopo_Tile_Scheme/BlueTopo_Tile_Scheme_20261120_151125.gpkg",
+        "tiles": [
+          {
+            "tile": "BC24X26S",
+            "resolution": "16m",
+            "delivered": "2026-10-05 13:24:38",
+            "sha256": "6c50b008ac1ecdf8090444d2d82cca5512973b6065a210eb22074c7785c25be5"
+          },
+          {
+            "tile": "BH46T59Q",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:15:55",
+            "sha256": "2d7bbd5ecbe7986b22ff75bf9aed12f49411ce8cf7b01d491cc61a3f939443bf"
+          },
+          {
+            "tile": "BH46T59R",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:24",
+            "sha256": "f5b9eccdade6c28d172f6a1a5ef327a76ede2fbb6ff3ebd1e0001ad2563b4e73"
+          },
+          {
+            "tile": "BH46T59S",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:12",
+            "sha256": "9a17696366d3ebb2eaec660be51a09c2efcff5dd7d58c4d434476922ac66b9cc"
+          },
+          {
+            "tile": "BH46T59T",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:37",
+            "sha256": "91662cc7c73039101cd4738262eceb4ecfa46e43eb5518fcf554231a3f8110e6"
+          },
+          {
+            "tile": "BH46V59L",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:18:28",
+            "sha256": "e0908e0c95a0c32017e30fe943d810d891dc8615c7b3ba292feeebd76ce98888"
+          },
+          {
+            "tile": "BH46V59M",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:15:50",
+            "sha256": "236cd26f7898606cc2d64fb97be3ba812e4b598610524fc8f66ffe361c62b3e5"
+          },
+          {
+            "tile": "BH46V59N",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:15:32",
+            "sha256": "caec28803f97bb68fd2d00350c54904477a75bf5fd8aa7613c724e0f2e00a512"
+          },
+          {
+            "tile": "BH46V59P",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:03",
+            "sha256": "cb8909078a32c8745fb05835d789c4a362c9d671b19b0a1fd1548b8f657c569d"
+          },
+          {
+            "tile": "BH46V59Q",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:39",
+            "sha256": "a1b4b4417b45776c66c6c2e55f4abc374d98b8aeb02af3f98c5572120776298d"
+          },
+          {
+            "tile": "BH46V59R",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:34",
+            "sha256": "42b2968430b03e4f6b4f895692c0ee11ef9a27025e002f71fd622c0e30db472f"
+          },
+          {
+            "tile": "BH46V59S",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:15:30",
+            "sha256": "cee976a4ceb33134ea1af955e1d899fa3b76b8e896546809802da9fd8c2a7eb2"
+          },
+          {
+            "tile": "BH46V59T",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:50",
+            "sha256": "4aacbce9c0394d5c99d65da0f32522387385e3e1d06d750469f7bcdd5e6361ec"
+          },
+          {
+            "tile": "BH46W59L",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:05",
+            "sha256": "143d38fdf9a5ad79fd61e2c90432650489e0991c439247c5f45a80254c4a92bc"
+          },
+          {
+            "tile": "BH46W59M",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:05",
+            "sha256": "b392acac42d4340a290a30849c113aa21461bf83ee6f5ea7d9bdae11a5910ba9"
+          },
+          {
+            "tile": "BH46W59N",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:08",
+            "sha256": "39fd916233a4c4c567fa00ac00cb74cf8c135f7d6621ab398060fea5387f08c8"
+          },
+          {
+            "tile": "BH46W59P",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:27",
+            "sha256": "1270560aec74f61aed75e3e6ee9625218d5faf728d1c1de32a3b02f9c1da6f41"
+          },
+          {
+            "tile": "BH46W59Q",
+            "resolution": "4m",
+            "delivered": "2026-10-05 13:26:45",
+            "sha256": "24766dfb8880946a4eb6d3dbdce65b31952da3802f78fe66df45ccaa50fdf232"
+          },
+          {
+            "tile": "BH46W59R",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:17:58",
+            "sha256": "f0cd99c2f6ba3781fa51d05d806cc146623591194b3c98f529b35bc7be72e83f"
+          },
+          {
+            "tile": "BH46W59S",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:18:43",
+            "sha256": "6f5ce3cf95b5989c54eff1d2909eb378c1818a525e7764f4127c7ecc08f9ad5e"
+          },
+          {
+            "tile": "BH46W59T",
+            "resolution": "4m",
+            "delivered": "2026-11-19 21:17:32",
+            "sha256": "6b09ee1b2fd2c65ce6ec4a2674d062c44c12335a571d9454695c602255c3915e"
+          },
+          {
+            "tile": "BH46X59L",
+            "resolution": "4m",
+            "delivered": "2026-09-11 21:07:24",
+            "sha256": "62951ad9c972a873b05725f988c66365940aabb3d961187aad5b2c6ba5d15e00"
+          },
+          {
+            "tile": "BH46X59M",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:51",
+            "sha256": "c328b8aabbfcce8ee353fab4d24b214b8b27d59a009c557dd9626d07056eb5c9"
+          },
+          {
+            "tile": "BH46X59N",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:18:49",
+            "sha256": "cecdb67b0f022ce4b4bcca7f48e2c2f377b41ac2e8be7771f59512d9e92a3eeb"
+          },
+          {
+            "tile": "BH46X59P",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:16:53",
+            "sha256": "038b70d0318506d3daee21464bf6c55043206e3b493c7e528c3bf4a0ae82ce57"
+          },
+          {
+            "tile": "BH46X59Q",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:15:59",
+            "sha256": "1d6995ffa2807234cc2336e218bbe1166275b017453c3bfba2c94e988462dd72"
+          },
+          {
+            "tile": "BH46X59R",
+            "resolution": "4m",
+            "delivered": "2026-10-07 16:18:19",
+            "sha256": "dbd5beb327e417f038a512c2165eec4d7c2d0033d6365034a86bbe28b2769ffd"
+          },
+          {
+            "tile": "BH46X59S",
+            "resolution": "4m",
+            "delivered": "2026-09-11 21:05:12",
+            "sha256": "1acd363ced105ecd35a9b94fa4e46a1ed6bfe13046198e6f54d27925446e1eaa"
+          },
+          {
+            "tile": "BH46X59T",
+            "resolution": "4m",
+            "delivered": "2026-09-11 21:05:20",
+            "sha256": "25ca155462669e28a6f0868e58bc9df044365b87dd6354c2c72fefa90709caa8"
+          },
+          {
+            "tile": "BH46Z59L",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:30",
+            "sha256": "d19fe1a2b473818f8ddd31646570888364f828f3b5386223d299a85807905ab4"
+          },
+          {
+            "tile": "BH46Z59M",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:28",
+            "sha256": "35c27d6f6bda303b5889e219aa31fdf7f31a52209067c8cc0bdc65df8f2c2fe7"
+          },
+          {
+            "tile": "BH46Z59N",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:15",
+            "sha256": "538f4fb864026cbf51b63bb5f88a993da142d654ada5b73f22304961333fc9a0"
+          },
+          {
+            "tile": "BH46Z59P",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:17",
+            "sha256": "5ed149ee828e46b9fcd458d5d161b89faf29e371d7ac036576b7e544caed0ff7"
+          },
+          {
+            "tile": "BH46Z59Q",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:23",
+            "sha256": "f391b6b56a1b80f1d7599581aae24d590b0e9eeb9751c17ab71b2124ddb53c5a"
+          },
+          {
+            "tile": "BH46Z59R",
+            "resolution": "4m",
+            "delivered": "2026-09-11 21:06:33",
+            "sha256": "5bec18398eebd24e949b479c11606a418a5a51ea5d9992e819b477ebdd2c1cc3"
+          },
+          {
+            "tile": "BH47259L",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:21",
+            "sha256": "c3891fa1ef34429c607211ec80dea5ec7c84d7c311dbd94930f46867f40def29"
+          },
+          {
+            "tile": "BH47259M",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:26",
+            "sha256": "a00d1ead44e49c7bffacf075ae6b971afbbf1ae9250504fab641685be53f95b1"
+          },
+          {
+            "tile": "BH47259N",
+            "resolution": "4m",
+            "delivered": "2026-10-14 16:10:20",
+            "sha256": "ba43708db18879c971df0676fd9369f9de95bac2f8ac5f623ab75ea45c27bbd6"
+          }
+        ]
+      },
+      "duck-nc": {
+        "tile_scheme": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/_BlueTopo_Tile_Scheme/BlueTopo_Tile_Scheme_20261120_151125.gpkg",
+        "tiles": [
+          {
+            "tile": "BF2HW2LL",
+            "resolution": "8m",
+            "delivered": "2026-08-13 14:16:46",
+            "sha256": "f78c5fc955df23020d94e342ae44ae1777c57b16830b38c9efcf072e7869487f"
+          },
+          {
+            "tile": "BF2HW2LM",
+            "resolution": "8m",
+            "delivered": "2026-08-13 12:12:34",
+            "sha256": "553fd0b17eb5ca932a858393af0f94bdb497e4367bb114ddecd933d018ce236b"
+          },
+          {
+            "tile": "BH4WG5C8",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:02:00",
+            "sha256": "fde9ab857b52aa4708cdec46f074f274820decaa6dd22b8d2965045c79c7e39d"
+          },
+          {
+            "tile": "BH4WG5C9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:25:03",
+            "sha256": "a1511c7f8ec43c1247a096a743174167d60fe9b3eb6daf0b73ccc0b59421d797"
+          },
+          {
+            "tile": "BH4WG5CB",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:02:07",
+            "sha256": "8a1154172c6529a19e6939b82b077cedb8fe97958fb1b519763b787fdd9e70e9"
+          },
+          {
+            "tile": "BH4WG5CC",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:00:59",
+            "sha256": "56d709e82242796805117be39b2a26544c2e1032c15c4ef47000c9c8d0226007"
+          },
+          {
+            "tile": "BH4WG5CD",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:39",
+            "sha256": "edde7198acf4e597c82d6c0d3b4df930fa702b421214cfaff0cd5878d8a8bd3b"
+          },
+          {
+            "tile": "BH4WG5CF",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:53",
+            "sha256": "51466ef4d0eb101d4d9e3fd5bcdcbd47a6ad51d3415fe412070367e36ffbc0ea"
+          },
+          {
+            "tile": "BH4WG5CG",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:33",
+            "sha256": "9e881ade87907c4afe07fb9576da4420733f6f66a4bd6a09455f59da19f2fefd"
+          },
+          {
+            "tile": "BH4WG5CH",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:42",
+            "sha256": "8fd004b5a7e9e271187edab9a553eda58e417e8b50df44789b7afafd8067be58"
+          },
+          {
+            "tile": "BH4WH5C8",
+            "resolution": "4m",
+            "delivered": "2026-09-04 11:42:12",
+            "sha256": "b4a55f3c0d86f5445d4eaf6aefb55a95b0ac24d5eecbd9f0a518fe0e4c7f5667"
+          },
+          {
+            "tile": "BH4WH5C9",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:14",
+            "sha256": "14f85da73048a3f3e521a6cbfbc1a996f79d93d9f6ce469affe4745ee1fd4609"
+          },
+          {
+            "tile": "BH4WH5CB",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:47",
+            "sha256": "5755bec34fed7f02d1d256fcf3be85004f7897d23779e771cd23e0574373aa1d"
+          },
+          {
+            "tile": "BH4WH5CC",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:17",
+            "sha256": "1bbc012b2b73f37a5eae1bccfba9c225fb4fd66a28bdfe73ff1b259c71260ae7"
+          },
+          {
+            "tile": "BH4WH5CD",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:56",
+            "sha256": "5a8e7fa7e3543a029483033fa59cd1993efdcb4595d50de56cd649aaf203c971"
+          },
+          {
+            "tile": "BH4WH5CF",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:20",
+            "sha256": "46d8ffcd0419489367c0cbb22d20b7dde7c832640c7533474cc92d2752c07dfd"
+          },
+          {
+            "tile": "BH4WH5CG",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:26",
+            "sha256": "ebb1443d67080cafc135c0f5e5c8fa27b347158e3889022883e8c0318da60e2f"
+          },
+          {
+            "tile": "BH4WH5CH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:45:44",
+            "sha256": "9968ac606f7c502a626fd586f1f2c40305ad47bbf61c456ac7a7dd0d0dd41a77"
+          },
+          {
+            "tile": "BH4WJ5C8",
+            "resolution": "4m",
+            "delivered": "2026-09-04 11:40:58",
+            "sha256": "82329e0fa058a78724aa1585eaa0980f3ae7c49d148895770501583245b07aa7"
+          },
+          {
+            "tile": "BH4WJ5C9",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:58",
+            "sha256": "986ddafd98106dafd2df075beec245d03f46f029b2c48c1b0954b86f386a4864"
+          },
+          {
+            "tile": "BH4WJ5CB",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:02:09",
+            "sha256": "4eee7f8cde552444eb7814beb0b3a974ad1fab5b194597d35599362c9cef07b6"
+          },
+          {
+            "tile": "BH4WJ5CC",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:23",
+            "sha256": "9e39fa531a0f2427cdf08cf36772098b77e2b98c7b757efd958716173e944c88"
+          },
+          {
+            "tile": "BH4WJ5CD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:26:58",
+            "sha256": "bb8878fed0e25018dc53ef663693820d186b3274f5cf455519bff0705da2822d"
+          },
+          {
+            "tile": "BH4WJ5CF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:24:21",
+            "sha256": "747c97982fb06dcbbd3bf821d095715d0c0f3f0c6858e26778446281fa4d6d56"
+          },
+          {
+            "tile": "BH4WJ5CG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 16:28:22",
+            "sha256": "e0beb96d92ca59c92bb704bf95f7bdf911450f431abf3a51ae5654cdd7027de5"
+          },
+          {
+            "tile": "BH4WJ5CH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 12:19:45",
+            "sha256": "1bffc7b01ceb1a51a205e8253d7207331bd425687ef388505c3bc24cd1551b8e"
+          },
+          {
+            "tile": "BH4WK5C8",
+            "resolution": "4m",
+            "delivered": "2026-09-04 11:40:34",
+            "sha256": "797f5ed3af6e3aad73000b3cb83c31bf0366d414dc9e9c6a0de1ce9fe22b5e50"
+          },
+          {
+            "tile": "BH4WK5C9",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:01:31",
+            "sha256": "ec472821948eafb70a4ab7cb13b5a363d432c771a7456be1db4ceb229d74b2e6"
+          },
+          {
+            "tile": "BH4WK5CB",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:20:55",
+            "sha256": "63a2985cdaee7e8cacc603619306b0da019d6ace03c4264e2cd396ce25d81fd0"
+          },
+          {
+            "tile": "BH4WK5CC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:15:00",
+            "sha256": "9a3c12f28b895db4485f9c779c92e8c96e1efedbdb926fef9ee54ca6f8cf61e7"
+          },
+          {
+            "tile": "BH4WK5CD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:26:19",
+            "sha256": "5ce23baeb1c27956e424fd7acf2545610f763ef3074252a5f0ca9663999e0f85"
+          },
+          {
+            "tile": "BH4WK5CF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:28:12",
+            "sha256": "f2521aa80511a62167f0b942b98c5e901421057e8a876167757ad381061451f4"
+          },
+          {
+            "tile": "BH4WK5CG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:20:53",
+            "sha256": "00de16b43134752aa2dbb74c62983426cc4de3b1fce820a2e31ea0d9346e9197"
+          },
+          {
+            "tile": "BH4WK5CH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:26:55",
+            "sha256": "5955e1dd0a91b4e49ac11604c237f6c7bc2d86f5a71aedba98f3e027c100db6a"
+          },
+          {
+            "tile": "BH4WL5C8",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:02:17",
+            "sha256": "3d0634ab23fbcdd66af57d8be9f2fb8832336a08c9c466d8fde71fadc271f5fb"
+          },
+          {
+            "tile": "BH4WL5C9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:21:43",
+            "sha256": "e4635161d16bfabeba8c757ffbcd7f7eb129a8a09ea917ec3b765722cc5beccf"
+          },
+          {
+            "tile": "BH4WL5CB",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:40:42",
+            "sha256": "17c3561b9a1d6bffef4648b0c38a80fe8aa30ed02ae34bce9c3ac5d690ba4132"
+          },
+          {
+            "tile": "BH4WL5CC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:35:42",
+            "sha256": "1587b031d17aca759c1206ddad7efb98ec894aa09b947eeb034d4f6bd67c5863"
+          },
+          {
+            "tile": "BH4WL5CD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:21:47",
+            "sha256": "a12f0a30723bf863559b860df320002f464298dd2704fd9257d04f13abcef601"
+          },
+          {
+            "tile": "BH4WL5CF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 12:23:34",
+            "sha256": "966cb081593fbd2dfc8a89b1e0d10e35c14aa0d5246e0f145f6b82b3e9cb0571"
+          },
+          {
+            "tile": "BH4WL5CG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:01:57",
+            "sha256": "6ccdb4cfcc1495156f732aca96a14fdb5ee92830fef45e935431fd9c1ab3d623"
+          },
+          {
+            "tile": "BH4WL5CH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:03:14",
+            "sha256": "e43211280dd50696f9ff328e4d0a07450d7c9b5f97aa09cf89bb3a3b849fb065"
+          },
+          {
+            "tile": "BH4WM5C8",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:23:21",
+            "sha256": "f78836934c7de37f12f25a2d6c1d396996554c4f42e8b82cffb7499d01da8af2"
+          },
+          {
+            "tile": "BH4WM5C9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:25:32",
+            "sha256": "8ab00d0357107f304dd0cde3340dfedb18b84f4e01c34cd5209acb067c7bc92e"
+          },
+          {
+            "tile": "BH4WM5CB",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:24:52",
+            "sha256": "790519c8212909aae5ce0074fdae650ce3981d4c32bcf20169129e459d910b80"
+          },
+          {
+            "tile": "BH4WM5CC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 15:55:13",
+            "sha256": "5faf1185ed96422faaf3f72e37cef999e8ffd543c4bd3edf30c38e0166a94e31"
+          },
+          {
+            "tile": "BH4WN5C8",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:12:58",
+            "sha256": "98645ae68090b52418477b640ec567e8360ce6f3ab572a5b8171f4349da77381"
+          },
+          {
+            "tile": "BH4WN5C9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 12:13:16",
+            "sha256": "da681123d4458312d85275ac57e28d0fe437150456390ede98ff49a964b64254"
+          },
+          {
+            "tile": "BH4WP5C8",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:33:56",
+            "sha256": "41842f95c0ab604dbca55e191700c1dfa41893a959b49ec44e7875be0cc49bd0"
+          },
+          {
+            "tile": "BH4WP5C9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 18:19:00",
+            "sha256": "4cd564a2bf92e672167853a8428328d9c26e1d2569e1910a12e348015b5a8ec0"
+          }
+        ]
+      },
+      "long-beach-ny": {
+        "tile_scheme": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/_BlueTopo_Tile_Scheme/BlueTopo_Tile_Scheme_20261120_151125.gpkg",
+        "tiles": [
+          {
+            "tile": "BF2J52M5",
+            "resolution": "8m",
+            "delivered": "2026-08-13 15:15:19",
+            "sha256": "7e286f7cfce4e55561196e00b6f71302144cd162d41be3f97d985a3fe635687e"
+          },
+          {
+            "tile": "BF2J62M5",
+            "resolution": "8m",
+            "delivered": "2026-08-13 13:33:29",
+            "sha256": "f69b27e02075485d7c123e7f9b5f2a8877bbbe6d0ad45829b32ea3990ad407fc"
+          },
+          {
+            "tile": "BF2J72M5",
+            "resolution": "8m",
+            "delivered": "2026-08-13 13:48:36",
+            "sha256": "dd2bab64dc33f29c10fb5416208c895e986c9183c89bef7bd542b8dba0c2207f"
+          },
+          {
+            "tile": "BH4XD5FD",
+            "resolution": "4m",
+            "delivered": "2026-09-23 16:02:58",
+            "sha256": "9c4c82d1ad10dc2f052cdb1d31116f552bbf294cce8a2cc1a228d9d054e0dfba"
+          },
+          {
+            "tile": "BH4XD5FF",
+            "resolution": "4m",
+            "delivered": "2026-09-23 16:03:01",
+            "sha256": "19323ab32ecb62a2d1967eb241457ccea98d00244fb61a0d4625574060dc6c36"
+          },
+          {
+            "tile": "BH4XD5FG",
+            "resolution": "4m",
+            "delivered": "2026-10-16 11:36:35",
+            "sha256": "8b5fb5f2f915a4855d73b2026ff01912266bcf60484a714adb3b6426017aa27e"
+          },
+          {
+            "tile": "BH4XD5FH",
+            "resolution": "4m",
+            "delivered": "2026-09-03 14:30:20",
+            "sha256": "6840dc76ee249270bd99d70a0c3825124f9bb28a01bc2c030ae4667c7157126f"
+          },
+          {
+            "tile": "BH4XD5FJ",
+            "resolution": "4m",
+            "delivered": "2026-10-16 11:34:39",
+            "sha256": "700f30652922b6c74c8eb19e9eb725f7a6cbc11eceeaa11b001bd0cdf1f9f099"
+          },
+          {
+            "tile": "BH4XF5FF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:57:05",
+            "sha256": "59387d68091b8b5e323b05a10a5ff6c9d26d5741becd814fe36fe471f19cc1df"
+          },
+          {
+            "tile": "BH4XF5FG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 15:21:13",
+            "sha256": "7a13ffb090cf678029b8bbcdd7c71a93c623948b98b2797a7d7daa3ebebdec26"
+          },
+          {
+            "tile": "BH4XF5FH",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:08:14",
+            "sha256": "7ab8c3764df01ea0c8a50e784e0eb0c4ab095ab85b482c31cd6009282f5d6576"
+          },
+          {
+            "tile": "BH4XF5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:08:52",
+            "sha256": "89898134ec7034f14d11fa819730c42369667b0d86678ac4000297d6650e4899"
+          },
+          {
+            "tile": "BH4XG5FF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:23:37",
+            "sha256": "27b0ea1365c4f88071999196531ff0e79c81685a856fc3002cf040acbc10ef77"
+          },
+          {
+            "tile": "BH4XG5FG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 17:36:57",
+            "sha256": "df8696042b6513b021801adbbd89965429030ff7a69254d21a59f1ad270a6474"
+          },
+          {
+            "tile": "BH4XG5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:15:38",
+            "sha256": "d1da6d2545c73847a10cf36bba7638913d11ad4b3d117280f0d094084693b9c3"
+          },
+          {
+            "tile": "BH4XG5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:06:42",
+            "sha256": "1a23f04b9624f468c359c07d566a7f2ac3a29953f2195d77ae8c1aca57cc5403"
+          },
+          {
+            "tile": "BH4XH5FF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:40:09",
+            "sha256": "f0f2c6b197401bfc1f625647780719e79525a02f7fc0f288f026abc995bcdfc3"
+          },
+          {
+            "tile": "BH4XH5FG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:47:03",
+            "sha256": "50910bf687f96eb64920f096872db3752d536b7eb4b46c6891697b63ada88d6e"
+          },
+          {
+            "tile": "BH4XH5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:50:46",
+            "sha256": "481a3df51dd0b9cd8cb839648088434379f548f7e9e42140d6b7e561fa5750b5"
+          },
+          {
+            "tile": "BH4XH5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:06:29",
+            "sha256": "8b5f3f3f17fed546617f49005f091c8c8086960285b1d9d4ddc4be71a0f954ed"
+          },
+          {
+            "tile": "BH4XJ5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:02:20",
+            "sha256": "d03ccf19b72b92d9dff7760993c00ef65c9f05d88c9eb596033e106fe264e86c"
+          },
+          {
+            "tile": "BH4XJ5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:07:20",
+            "sha256": "00542ef0fd33f5495b73907b970b94db72b43985d3a19efb256eb2b5024d7422"
+          },
+          {
+            "tile": "BH4XK5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:41:27",
+            "sha256": "c5d48f90c5133bc7abf0547a6de2924035b816634a17b4cb21daf98be6330f18"
+          },
+          {
+            "tile": "BH4XK5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:05:57",
+            "sha256": "dc27b9825221acf1c7da3aabbfe2be210e39ab46fc902c6dbcdfcf5b97292a6a"
+          },
+          {
+            "tile": "BH4XL5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 09:53:10",
+            "sha256": "7eb477d73f22d835329959f6c8a106a0ad249fa2faf667de78943f6b3af8a2cd"
+          },
+          {
+            "tile": "BH4XL5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:06:36",
+            "sha256": "611bf2c105126fbc1dd6eda1e22d5679706e101fd568c2b49913e72e1441f0c1"
+          },
+          {
+            "tile": "BH4XM5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:48:21",
+            "sha256": "d4224df01916ffcec08c8a1a5f78a95b2da02ad43182a7322be295deb670775e"
+          },
+          {
+            "tile": "BH4XM5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:06:32",
+            "sha256": "40e60b95172457b64da847c6b31f70d3bdb54bbf3ec788294cfe4e3eff44ee29"
+          },
+          {
+            "tile": "BH4XN5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:50:01",
+            "sha256": "6b6dc915d9e8e7c5ca220846c26fb7a017931b70835d91ba3124cb028759ff29"
+          },
+          {
+            "tile": "BH4XN5FJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 19:07:03",
+            "sha256": "4584a729754c22eb6a7edbc29181105fc88db7615a2727b0561a87e299556678"
+          },
+          {
+            "tile": "BH4XP5FH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:18:51",
+            "sha256": "38ed7fae376ef1a180579eef9c858ed94700feae66711cc939badca6f92ba681"
+          },
+          {
+            "tile": "BH4XP5FJ",
+            "resolution": "4m",
+            "delivered": "2026-10-16 11:36:25",
+            "sha256": "15f5bccd89d30e412b15df80727891feb487d28d7afa979719bf246b63a3165a"
+          }
+        ]
+      },
+      "wrightsville-nc": {
+        "tile_scheme": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/_BlueTopo_Tile_Scheme/BlueTopo_Tile_Scheme_20261127_165118.gpkg",
+        "tiles": [
+          {
+            "tile": "BF2HN2LB",
+            "resolution": "8m",
+            "delivered": "2026-08-13 16:17:13",
+            "sha256": "f42d1240ee94c5e5b97f6d17f8624ddc007b6120423d3bb49a72d25eee63870e"
+          },
+          {
+            "tile": "BF2HN2LC",
+            "resolution": "8m",
+            "delivered": "2026-08-13 11:26:49",
+            "sha256": "6e792843c081680ce096947f78eab288c4751c92ef148e393bc57af7790f9426"
+          },
+          {
+            "tile": "BF2HP2LB",
+            "resolution": "8m",
+            "delivered": "2026-08-13 12:14:27",
+            "sha256": "91f62775f83e49b44f46e6fe7686ad83a7f55b801ff59d71f8e4a31e16525218"
+          },
+          {
+            "tile": "BF2HP2LC",
+            "resolution": "8m",
+            "delivered": "2026-08-13 10:51:58",
+            "sha256": "7fa3faabe8709a9120d45e9218222c3048d867db07f85d11eb6d140e12013d0a"
+          },
+          {
+            "tile": "BF2HP2LD",
+            "resolution": "8m",
+            "delivered": "2026-08-13 11:33:44",
+            "sha256": "e62ea0d969fbf1ccd4c5701f669d44e7e71693ba938014561fa5cac832488d45"
+          },
+          {
+            "tile": "BH4VD5B6",
+            "resolution": "4m",
+            "delivered": "2026-09-03 14:32:55",
+            "sha256": "3d55fe6ef18d81bd138a32f113882811989b0c10cd1540f924ddc072042571c2"
+          },
+          {
+            "tile": "BH4VD5B7",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:43:46",
+            "sha256": "524aef45a225e32c8b26b546db2cb3c850cd815a9aa38cf019373f7480d6ec3d"
+          },
+          {
+            "tile": "BH4VD5B8",
+            "resolution": "4m",
+            "delivered": "2026-09-03 14:32:43",
+            "sha256": "214af75b60b3b1e88cd037f0787cd83742d18d9f183b893c1477ebd315360122"
+          },
+          {
+            "tile": "BH4VD5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:42:46",
+            "sha256": "f7d36188881d2f96a051c9a283140f12c66d12df381928e544b9e0588aac5690"
+          },
+          {
+            "tile": "BH4VF5B6",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:31:24",
+            "sha256": "8c217f2f2caa997ac1417f2b23abf273f745414dbc154499e21c7bd913167545"
+          },
+          {
+            "tile": "BH4VF5B7",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:51:25",
+            "sha256": "5cbc8b90d472c41ce718ffcbdd8f8bf06cd63c3b1ca6d30243a129df1787e881"
+          },
+          {
+            "tile": "BH4VF5B8",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:41:28",
+            "sha256": "95b26b15ec161167bb2c54b19d7a0370b5fbf2eb6b043abb809dd21f462e8068"
+          },
+          {
+            "tile": "BH4VF5B9",
+            "resolution": "4m",
+            "delivered": "2026-09-15 13:42:43",
+            "sha256": "72fd379f3eb0cbf958ebeb67321220fa16edca5436e6c4436fb7f1c4dd3fa5a8"
+          },
+          {
+            "tile": "BH4VF5BB",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:40:56",
+            "sha256": "dadfcf89ef05e53991cb3fc757eba71019195e4c29bd9c4a23a3a3099ec9655c"
+          },
+          {
+            "tile": "BH4VF5BC",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:44:34",
+            "sha256": "67b1972b8f681676f9577dddfe35f4cba3c187ad4bb68b978487df1c409aa4c7"
+          },
+          {
+            "tile": "BH4VF5BD",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:44:29",
+            "sha256": "8b3a37c53e5f671f682e955d9e7bf173ebefdfbd5cd97d68aec51c3da9fadf6e"
+          },
+          {
+            "tile": "BH4VF5BF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:27:18",
+            "sha256": "7d6693535aadb6b7d3c2fbe8914d7a5778b6ac34a4cd9624436fa70a9e490428"
+          },
+          {
+            "tile": "BH4VG5B6",
+            "resolution": "4m",
+            "delivered": "2026-08-13 16:12:46",
+            "sha256": "9af5417b4ec55d3a42e076d01aa62f99fe5f00a21cb315f9fda5f1bc48b3bc37"
+          },
+          {
+            "tile": "BH4VG5B7",
+            "resolution": "4m",
+            "delivered": "2026-08-13 14:15:21",
+            "sha256": "1f99b1eeff118bf2b4060583c91ecef1cfd55e203a9fcb6fef0840bda4d58ca2"
+          },
+          {
+            "tile": "BH4VG5B8",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:43:43",
+            "sha256": "a65ca1c8dcf0548cf7a18c62c5d30a86a5ce96b6c7ef2e9f0a6012c5101dfcc6"
+          },
+          {
+            "tile": "BH4VG5B9",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:43:56",
+            "sha256": "888d5313315ea87ce8a41d17d35e58d047752230a79d0d9080d000773624185d"
+          },
+          {
+            "tile": "BH4VG5BB",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:43:48",
+            "sha256": "a45cecc14c8da96aee8268bc4832bec79760df7933cc24f99f26cd5a5c0e0e33"
+          },
+          {
+            "tile": "BH4VG5BC",
+            "resolution": "4m",
+            "delivered": "2026-09-15 13:42:55",
+            "sha256": "d847624b069bc4f6f954b1a2b8ca9c4ddf9ad7bbaada454383c4e81c28012150"
+          },
+          {
+            "tile": "BH4VG5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:29:24",
+            "sha256": "138e9c0b59fddf984a5127c6d26a56c5aef3af3a9d5db3ef016d3ec05c41109a"
+          },
+          {
+            "tile": "BH4VH5B6",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:28:51",
+            "sha256": "890d72c7e5a486439de3a6f9a8c8ad8039b93a7453458bb3486f4fc28a99df36"
+          },
+          {
+            "tile": "BH4VH5B7",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:14:46",
+            "sha256": "40ff3087a713ebdcd99d4325ebc5f3a8231bdb9aecc79fdc83d489b3638b6880"
+          },
+          {
+            "tile": "BH4VH5B8",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:33:03",
+            "sha256": "e89057fab02b7be376400bf90846ffd081379c59a28afee16c59949cb890a8b8"
+          },
+          {
+            "tile": "BH4VH5B9",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:43:54",
+            "sha256": "a58e0325492cf54313758f629668d32c63b931b978e623abb70766049ec845c3"
+          },
+          {
+            "tile": "BH4VH5BB",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:15:37",
+            "sha256": "726af367df5e30f5e9ac3a1d1e6a4d624e62c062276e570924fc43ab6a616b66"
+          },
+          {
+            "tile": "BH4VH5BC",
+            "resolution": "4m",
+            "delivered": "2026-09-15 13:42:49",
+            "sha256": "8ab49f31caba71f380ff4709a196c2c10cdf080cdb9e59d01d30ac2a97bd5f27"
+          },
+          {
+            "tile": "BH4VH5BD",
+            "resolution": "4m",
+            "delivered": "2026-09-15 13:42:40",
+            "sha256": "b9af03688612c5abb8f7543ae641eaae814e92d44c49f0c2c15234991ded3ce0"
+          },
+          {
+            "tile": "BH4VJ5B6",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:28:12",
+            "sha256": "079dca790caa05f3c92bc62fa054c31c3c371424eb22d1f31df2387f0b1f517d"
+          },
+          {
+            "tile": "BH4VJ5B7",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:57:22",
+            "sha256": "56fd579f58a4fdce2846a063cbc7d1df8d5b3b207e613d81b7699a5f0e8de7fa"
+          },
+          {
+            "tile": "BH4VJ5B8",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:57:13",
+            "sha256": "c31ff3e449a1e6be1594d0ac0d7c967c93ddeeddc2ad489a285ae6a4af0f157a"
+          },
+          {
+            "tile": "BH4VJ5B9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:58:36",
+            "sha256": "0bdcb1f24a038ae64e5c0ebc98abb5996a20cb9fcad65aba57b5a3875808c51e"
+          },
+          {
+            "tile": "BH4VJ5BB",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:51:55",
+            "sha256": "e5c02bae980d4c5f9ddba0d837268b0a08fe73c12cbbd90da86c06871604396e"
+          },
+          {
+            "tile": "BH4VJ5BC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:39:32",
+            "sha256": "2cb4f924d010985730a0ac9a60ca6c151eacb3978138bfdb9d739acff2736c63"
+          },
+          {
+            "tile": "BH4VJ5BD",
+            "resolution": "4m",
+            "delivered": "2026-09-01 17:58:28",
+            "sha256": "fc20591e2392bfde84206b4fe72ea27a925354633c5d1c7a84c7db67e5b686d6"
+          },
+          {
+            "tile": "BH4VJ5BF",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:44:08",
+            "sha256": "21588aa4693cc0347378b5806af5e4c7e289412143748641b9d5e3c046597c7f"
+          },
+          {
+            "tile": "BH4VJ5BG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:36:43",
+            "sha256": "2c48b018c32844ebd7d432402b5452613d073d966ebb98313d4a49c0ede8671e"
+          },
+          {
+            "tile": "BH4VK5B9",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:36:37",
+            "sha256": "fbeaeda87b6883dd7de86e4ca7649b75d0fb8c7aad35cb74d110ce590115c386"
+          },
+          {
+            "tile": "BH4VK5BB",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:37:31",
+            "sha256": "98f871db4bfa6e2df9e496615d1ede4112eaf92ce5d8b15350b5bfcbf972d1ff"
+          },
+          {
+            "tile": "BH4VK5BC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:52:31",
+            "sha256": "89264e25d152a0679777a3bc877766d33beacfae593d8cf24eb93e207d7359d1"
+          },
+          {
+            "tile": "BH4VK5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:42:00",
+            "sha256": "15f948226dbdf06dbd22a0638129e40a2719fbe496afde0d6664678b90da78f4"
+          },
+          {
+            "tile": "BH4VK5BF",
+            "resolution": "4m",
+            "delivered": "2026-11-18 16:44:36",
+            "sha256": "1dd065a70741aec45ca65edbefd5d68b859bf10da3d3591a6951ee91b483916e"
+          },
+          {
+            "tile": "BH4VK5BG",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:04:30",
+            "sha256": "f76553edc1f7c54734cce0f5010d28fa9e548524dc28df0a98cc3451ea1f4651"
+          },
+          {
+            "tile": "BH4VL5BC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:30:53",
+            "sha256": "e5beaa44c5831f65ca681a10e1b6094d8a75f03e4f60e7b89cd8de6307a753cc"
+          },
+          {
+            "tile": "BH4VL5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:40:07",
+            "sha256": "2c5ae6fda6b0e1d8cdf3382dbea9f566fc857394a2b117e4db1cff957c74c00a"
+          },
+          {
+            "tile": "BH4VL5BF",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:04:19",
+            "sha256": "c1af388ef9723bb060eea0ddcd2eafe92f856a2213bff3df4cdb7447f51af7ec"
+          },
+          {
+            "tile": "BH4VL5BG",
+            "resolution": "4m",
+            "delivered": "2026-09-23 20:18:10",
+            "sha256": "5e0c83fa0deb21312c00952fed9a8ccd1f0bdff8b3ac68c02f6d61bfb6039b39"
+          },
+          {
+            "tile": "BH4VL5BH",
+            "resolution": "4m",
+            "delivered": "2026-09-23 20:17:28",
+            "sha256": "ad96b102774c8360e7d533ca6bdb6cfd6a47200048dd0aa41fc8f44a10666faa"
+          },
+          {
+            "tile": "BH4VM5BC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:30:02",
+            "sha256": "532e2dccf9e051ba9a6bb743995f840066594244df4fbef79c03d577c2a705e5"
+          },
+          {
+            "tile": "BH4VM5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:13:41",
+            "sha256": "c2ce90f199973469672aad7e4c149fe490e61d5c96aa790beb91cd449e237200"
+          },
+          {
+            "tile": "BH4VM5BF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:44:04",
+            "sha256": "8d6a61d5e71d916d0e615698ec1cd7da6ee0a0ab1dfdd73dbbe55d69a420ebc6"
+          },
+          {
+            "tile": "BH4VM5BG",
+            "resolution": "4m",
+            "delivered": "2026-09-23 20:17:42",
+            "sha256": "8ecf8e2e982130e544b90438a8ed9b9d1fc156dbfc1288185b5cb46190e916ff"
+          },
+          {
+            "tile": "BH4VM5BH",
+            "resolution": "4m",
+            "delivered": "2026-09-23 20:17:45",
+            "sha256": "5e92e72429279775bb5324dedd4cf4f5ca3048a6406497e3dc2a04129541a3fe"
+          },
+          {
+            "tile": "BH4VN5BC",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:58:01",
+            "sha256": "d89eec84b7cbef0e75746317c1ba49ada08299b0b8843d921c48af2866293b5a"
+          },
+          {
+            "tile": "BH4VN5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:32:53",
+            "sha256": "5045f2485cd25223002dc0e8af37f7bef1a16fc131e12e30b8b413bd9e41f725"
+          },
+          {
+            "tile": "BH4VN5BF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:19:36",
+            "sha256": "e79be5b0b00cb5a5e47d0cc937ef45a6ea43cdd731f17fd7ed8619564222cf7c"
+          },
+          {
+            "tile": "BH4VN5BG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:30:41",
+            "sha256": "182095f8e8767c416914be19462608c13e79e4d511381016c757c0117ed5dab1"
+          },
+          {
+            "tile": "BH4VN5BH",
+            "resolution": "4m",
+            "delivered": "2026-09-01 18:00:09",
+            "sha256": "0a96eb8ab756b4004bb913c56c797756761c9a02409bfc0954ca8fd93733ceac"
+          },
+          {
+            "tile": "BH4VN5BJ",
+            "resolution": "4m",
+            "delivered": "2026-10-16 16:04:04",
+            "sha256": "6c096718c7a37e1d13167aead402529e4b5b4e618bcf0037422bfedc9f125412"
+          },
+          {
+            "tile": "BH4VP5BD",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:33:23",
+            "sha256": "7d2afee44732eeb71879fed7bcc5854a4296a7f2f1553f52e2477547241ea969"
+          },
+          {
+            "tile": "BH4VP5BF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:33:47",
+            "sha256": "b67fe376ddcdaf9b2e3d9106eb08b90445b07eaec1f478ab455c84776139440c"
+          },
+          {
+            "tile": "BH4VP5BG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:51:27",
+            "sha256": "679c4b12d633d3423fbf1a1a42420285a64da09c6b7ffb8111cfa8d7b406d0cc"
+          },
+          {
+            "tile": "BH4VP5BH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:32:27",
+            "sha256": "8d0d7a397be40a43fd53faadbd072a2c23cf15dd754f3c363ba788b9eb02ca21"
+          },
+          {
+            "tile": "BH4VP5BJ",
+            "resolution": "4m",
+            "delivered": "2026-11-27 12:29:33",
+            "sha256": "9fd8481c537e08d742a27ca04aeb547d1ca0d47a166958fe00eb9cd42753fff5"
+          },
+          {
+            "tile": "BH4VQ5BF",
+            "resolution": "4m",
+            "delivered": "2026-08-13 10:31:18",
+            "sha256": "918ba935a2889eedeb1e39500ad5c6ecf76d728d31f11cfb669bc04aa83f5ff9"
+          },
+          {
+            "tile": "BH4VQ5BG",
+            "resolution": "4m",
+            "delivered": "2026-08-13 11:13:29",
+            "sha256": "f58a5fb04319aa9d64adf9511962c5f2e2662c1296313a2a2b5ce4bbebf8c655"
+          },
+          {
+            "tile": "BH4VQ5BH",
+            "resolution": "4m",
+            "delivered": "2026-08-13 13:11:51",
+            "sha256": "a0fb430eefda77c0a1c0be2833d92c9090f98703c8d67fe26e5a4665b64d1d64"
+          },
+          {
+            "tile": "BH4VQ5BJ",
+            "resolution": "4m",
+            "delivered": "2026-09-03 14:32:27",
+            "sha256": "2d9682cef4677f26fa7867e4fb609c8d583acf4c59431d948c82eb767b26c19c"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+--- a/swancom1.f
++++ b/swancom1.f
+@@ -834,6 +834,9 @@
+ 
+       INTEGER JDUM, JS, JE, JWFRS, JWFRE, INCJ, JJ, JNODE,                40.30
+      &        JSD, JED, IE, INCI, III, LSTCP                              40.31
++!     anti-diagonal sweep order: diagonal IADIAG and position IAPOS on
++!     it, among NADI points along II and NADJ rows along JJ
++      INTEGER IADIAG, IAPOS, NADI, NADJ
+ 
+ !JAC      INTEGER ISWP
+ !JAC
+@@ -1946,10 +1949,15 @@
+ !                                                                         40.30
+ ! ======================================================================  40.30
+ 
+-            DO 400 JDUM = JS+JWFRS, JE+JWFRE, INCJ                        40.30
++!           anti-diagonal order, on one thread: the points with
++!           (II-IS)/INCI + (JJ-JS)/INCJ = IADIAG, one diagonal after the
++!           next. A serial run has one process (NPROC = 1), whose rows
++!           run from JS to JE, so the block wavefront test is dropped.
++            NADI = (IE-IS)/INCI+1
++            NADJ = (JE-JS)/INCJ+1
++            DO 400 IADIAG = 0, NADI+NADJ-2
+ 
+-             JJ = JDUM-JNODE+1                                            40.30
+-             IF (JNODE.GE.JDUM-JSD .AND. JNODE.LE.JDUM-JED) THEN          40.30
++             IF (NADI.GT.0 .AND. NADJ.GT.0) THEN
+ 
+ !MPI! ======================================================================  40.30
+ !MPI!                                                                         40.30
+@@ -1971,7 +1979,11 @@
+ !TIMG!MPI              CALL SWTSTO(213)                                            40.30
+ !MPI              IF (STPNOW()) RETURN                                        40.30
+ 
+-              DO 390 II = IS, IE, INCI                                    40.30
++!             walk the diagonal forwards: its rows in sweep order
++              DO 390 IAPOS = MAX(0,IADIAG-NADI+1),
++     &                       MIN(IADIAG,NADJ-1)
++                JJ = JS+IAPOS*INCJ
++                II = IS+(IADIAG-IAPOS)*INCI
+                 IF ( MXCGL.GT.MYCGL .OR. .NOT.PARLL ) THEN                40.30
+                   IX = II                                                 40.30
+                   IY = JJ                                                 40.30

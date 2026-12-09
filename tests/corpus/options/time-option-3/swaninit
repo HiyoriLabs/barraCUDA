@@ -1,0 +1,19 @@
+    2                                   version of initialisation file
+BarraCUDA synthetic corpus              name of institute
+    3                                   command file ref. number
+INPUT                                   command file name
+    4                                   print file ref. number
+PRINT                                   print file name
+    4                                   test file ref. number
+                                        test file name
+    6                                   screen ref. number
+99999                                   highest file ref. number
+$                                       comment identifier
+	                                       TAB character
+\                                       dir sep char in input file
+/                                       dir sep char replacing previous one
+X11                                     plot option
+    2                                   number of plot parameters
+1.0 0.5                                 plot parameters
+    0                                   plot file option
+    3                                   default time coding option

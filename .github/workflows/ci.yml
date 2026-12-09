@@ -1,0 +1,617 @@
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Builds BarraCUDA with the reference SWAN 41.51, optimised as bcuda ships,
+# and runs every CPU test: unit, integration, and the differential tests that
+# compare each ported routine bit for bit with SWAN's own. No hook runs the
+# differential tests, so this is where they run on every change. Other jobs
+# run the same tests with NetCDF output and under AddressSanitizer and UBSan,
+# measure the coverage gates of docs/coverage-policy.md, and compile the CUDA
+# backend and run clang-tidy on its code.
+# See "Continuous integration" in docs/DEVELOPING.md.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# A private repository's runners have two CPUs, and one can take twice as long
+# as another on the same work. Each timeout is about twice the job's time on a
+# fast runner, up to GitHub's limit of 360 minutes.
+jobs:
+  # Whether a pull request needs the C++ jobs, from the paths it changes:
+  # tools/ci_scope.py skips them for documentation and for tools that no C++
+  # job runs. A skipped job still reports its check. Pushes to main and runs
+  # started by hand run every job.
+  changes:
+    name: changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      cpp: ${{ steps.scope.outputs.cpp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # A pull request's merge commit, and its first parent: the base
+          # branch's head.
+          fetch-depth: 2
+
+      - name: Select the jobs
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            git diff --name-only HEAD^1 HEAD | python3 tools/ci_scope.py | tee -a "$GITHUB_OUTPUT"
+          else
+            echo cpp=true | tee -a "$GITHUB_OUTPUT"
+          fi
+
+  # Builds the cpu-release preset: Release, -O3 without assertions, as the
+  # release preset builds bcuda. The coverage job runs every suite in a Debug
+  # build, and the sanitizer job in one at -O2, both with assertions on.
+  cpu:
+    name: cpu build and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    needs: changes
+    if: needs.changes.outputs.cpp == 'true'
+    env:
+      # The runner image may not provide an unversioned gfortran.
+      FC: gfortran-13
+      # ccache compiles only what changed since the cache was saved. Each job
+      # keeps its own cache, under a key of its own.
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install gfortran, Ninja, ccache and venv
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gfortran-13 ninja-build ccache python3-venv
+
+      - uses: ./.github/actions/swan-sources
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-cpu-release-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-cpu-release-
+
+      - name: Configure
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          cmake --preset cpu-release -DBARRACUDA_SWAN_SOURCE_DIR="$RUNNER_TEMP/swan"
+
+      # ccache marks each entry it uses, so evicting the older ones keeps
+      # the cache to this build's.
+      - name: Build
+        id: build
+        run: |
+          start=$(date +%s)
+          ccache --zero-stats
+          python3 tools/bootstrap.py run --component cpu -- cmake --build --preset cpu-release
+          ccache --show-stats
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
+
+      # Saved before the tests, so a failing test still leaves the cache, and
+      # even when the job is cancelled or times out, so that the next run
+      # starts from what this one compiled.
+      - name: Save the compiler cache
+        if: ${{ always() && steps.build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-cpu-release-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Each suite runs even if an earlier one fails, so one run reports every
+      # failure. Each test works in a directory of its own, so the tests run
+      # as many at a time as the runner has CPUs.
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset cpu-release --label-regex '^unit$' --parallel "$(nproc)"
+
+      - name: Integration tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset cpu-release --label-regex '^integration$' --parallel "$(nproc)"
+
+      - name: Differential tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset cpu-release --label-regex '^differential$' --parallel "$(nproc)"
+
+  # The cpu job with NetCDF output (BARRACUDA_NETCDF), which the presets
+  # leave off: the reference SWAN built with switch.pl -netcdf, and the port
+  # with SWAN's NetCDF lines. Such a SWAN also reads some output commands and
+  # writes some other output differently, so both builds must keep parity.
+  cpu-netcdf:
+    name: cpu netcdf build and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    needs: changes
+    if: needs.changes.outputs.cpp == 'true'
+    env:
+      FC: gfortran-13
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The NetCDF libraries at the versions .devcontainer/Dockerfile pins.
+      - name: Install gfortran, Ninja, ccache, venv and NetCDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gfortran-13 ninja-build ccache python3-venv \
+            libnetcdf-dev=1:4.9.2-5ubuntu4 libnetcdff-dev=4.6.0+really4.5.4+ds-3build2
+
+      - uses: ./.github/actions/swan-sources
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-cpu-netcdf-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-cpu-netcdf-
+
+      - name: Configure
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          cmake --preset cpu-release -DBARRACUDA_SWAN_SOURCE_DIR="$RUNNER_TEMP/swan"
+          -DBARRACUDA_NETCDF=ON
+
+      - name: Build
+        id: build
+        run: |
+          start=$(date +%s)
+          ccache --zero-stats
+          python3 tools/bootstrap.py run --component cpu -- cmake --build --preset cpu-release
+          ccache --show-stats
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
+
+      - name: Save the compiler cache
+        if: ${{ always() && steps.build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-cpu-netcdf-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset cpu-release --label-regex '^unit$' --parallel "$(nproc)"
+
+      - name: Integration tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset cpu-release --label-regex '^integration$' --parallel "$(nproc)"
+
+      - name: Differential tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset cpu-release --label-regex '^differential$' --parallel "$(nproc)"
+
+  # Compiles the sanitizer build once into the compiler cache, so that the four
+  # shards below compile from it instead of each from nothing.
+  sanitize-build:
+    name: cpu sanitizers build
+    runs-on: ubuntu-24.04
+    # The preset builds at -O2, with assertions on: AddressSanitizer advises -O1
+    # or higher, and at -O1 the port's NaNs differ in sign from the reference's.
+    timeout-minutes: 90
+    needs: changes
+    if: needs.changes.outputs.cpp == 'true'
+    env:
+      FC: gfortran-13
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install gfortran, Ninja, ccache and venv
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gfortran-13 ninja-build ccache python3-venv
+
+      - uses: ./.github/actions/swan-sources
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-sanitize-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-sanitize-
+
+      # The sanitizers instrument BarraCUDA's C++, not the reference's Fortran.
+      # The test preset sets their options, and suppresses the leaks of the
+      # reference, its list bridge and libgfortran (tests/sanitize/lsan.supp).
+      - name: Configure
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          cmake --preset sanitize -DBARRACUDA_SWAN_SOURCE_DIR="$RUNNER_TEMP/swan"
+
+      - name: Build
+        id: build
+        run: |
+          start=$(date +%s)
+          ccache --zero-stats
+          python3 tools/bootstrap.py run --component cpu -- cmake --build --preset sanitize
+          ccache --show-stats
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
+
+      - name: Save the compiler cache
+        if: ${{ always() && steps.build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-sanitize-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Four runners share the tests: ctest's --tests-information gives each every
+  # fourth test, starting at its shard's number. Each builds the tree from the
+  # cache that cpu sanitizers build saved.
+  sanitize:
+    name: cpu sanitizers (${{ matrix.shard }} of 4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    needs: sanitize-build
+    if: needs.sanitize-build.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      FC: gfortran-13
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install gfortran, Ninja, ccache and venv
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gfortran-13 ninja-build ccache python3-venv
+
+      - uses: ./.github/actions/swan-sources
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-sanitize-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-sanitize-
+
+      - name: Configure
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          cmake --preset sanitize -DBARRACUDA_SWAN_SOURCE_DIR="$RUNNER_TEMP/swan"
+
+      - name: Build
+        id: build
+        run: |
+          ccache --zero-stats
+          python3 tools/bootstrap.py run --component cpu -- cmake --build --preset sanitize
+          ccache --show-stats
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset sanitize --label-regex '^unit$'
+          --tests-information "$SHARD,,4" --parallel "$(nproc)"
+
+      - name: Integration tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset sanitize --label-regex '^integration$'
+          --tests-information "$SHARD,,4" --parallel "$(nproc)"
+
+      - name: Differential tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          ctest --preset sanitize --label-regex '^differential$'
+          --tests-information "$SHARD,,4" --parallel "$(nproc)"
+
+  cpu-coverage:
+    name: cpu coverage tests (${{ matrix.shard }} of 8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    needs: changes
+    if: needs.changes.outputs.cpp == 'true'
+    # Eight runners share the tests, which take about three times as long here
+    # as under the sanitizers: ctest's --tests-information gives each every
+    # eighth test, starting at its shard's number. Each leaves a gcovr
+    # tracefile per suite, and the cpu coverage job adds them up. The build
+    # has NetCDF output, so that the gate measures SWAN's NetCDF lines too.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      FC: gfortran-13
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install gfortran, Ninja, ccache, venv and NetCDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gfortran-13 ninja-build ccache python3-venv \
+            libnetcdf-dev=1:4.9.2-5ubuntu4 libnetcdff-dev=4.6.0+really4.5.4+ds-3build2
+
+      - uses: ./.github/actions/swan-sources
+
+      # ccache keeps each object's .gcno notes with it.
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-coverage-
+
+      - name: Configure
+        run: >-
+          python3 tools/bootstrap.py run --component cpu --
+          cmake --preset coverage -DBARRACUDA_SWAN_SOURCE_DIR="$RUNNER_TEMP/swan"
+          -DBARRACUDA_NETCDF=ON
+
+      - name: Build
+        id: build
+        run: |
+          start=$(date +%s)
+          ccache --zero-stats
+          python3 tools/bootstrap.py run --component cpu -- cmake --build --preset coverage
+          ccache --show-stats
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
+
+      # The shards build the same objects, so the first one saves them. Unlike
+      # the sanitizers, coverage has no build job of its own: the coverage
+      # shards take longest, and it would add its minutes to every run.
+      - name: Save the compiler cache
+        if: ${{ always() && steps.build.outcome != 'skipped' && matrix.shard == 1 }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # gcov adds each run's counts to the .gcda files, so each suite starts
+      # from none and leaves its own gcovr tracefile. Test discovery runs each
+      # test executable first; its counts belong to no suite. Each test's
+      # exit merges its counts into the same .gcda files, so two short tests
+      # at once took longer than one at a time. The whole runs of SWAN
+      # (Corpus/ and Swcomp.), which take most of the time and exit only a
+      # few times, run as many at a time as the runner has CPUs; the other
+      # tests then run one at a time. The differential tests run some lines
+      # more than 2^32 times, which gcovr would otherwise take for an old gcov
+      # bug.
+      - name: Run this shard's tests of each suite under coverage
+        run: |
+          run() { python3 tools/bootstrap.py run --component cpu -- "$@"; }
+          run ctest --test-dir build/cpu/coverage --show-only > /dev/null
+          mkdir -p build/coverage
+          whole_runs='^(Corpus/|Swcomp\.)'
+          status=0
+          for suite in unit integration differential; do
+            find build/cpu/coverage -name '*.gcda' -delete
+            run ctest --test-dir build/cpu/coverage --label-regex "^$suite\$" \
+              --tests-information "$SHARD,,8" --tests-regex "$whole_runs" \
+              --parallel "$(nproc)" --output-on-failure --no-tests=ignore || status=1
+            run ctest --test-dir build/cpu/coverage --label-regex "^$suite\$" \
+              --tests-information "$SHARD,,8" --exclude-regex "$whole_runs" \
+              --output-on-failure --no-tests=error || status=1
+            run gcovr --root . --filter src/ --gcov-suspicious-hits-threshold 0 \
+              --json "build/coverage/$suite-$SHARD.json" build/cpu/coverage
+          done
+          exit "$status"
+
+      - name: Keep the tracefiles for the cpu coverage job
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-${{ matrix.shard }}
+          path: build/coverage/*.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # Adds up the shards' tracefiles. The gate measures the unit, integration and
+  # differential tests together, and fails below its floors. Each suite's own
+  # coverage is reported too.
+  cpu-coverage-gate:
+    name: cpu coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: cpu-coverage
+    if: ${{ !cancelled() && needs.cpu-coverage.result != 'skipped' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install venv
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends python3-venv
+
+      - name: Fetch the shards' tracefiles
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: coverage-*
+          path: build/coverage
+          merge-multiple: true
+
+      # gcovr expands each quoted pattern itself.
+      - name: Coverage of the unit tests
+        run: |
+          python3 tools/bootstrap.py run --component cpu -- gcovr --root . \
+            --add-tracefile 'build/coverage/unit-*.json' \
+            --json-summary build/coverage/cpu-unit.json
+          python3 tools/bootstrap.py run -- python tools/coverage_gate.py cpu \
+            build/coverage/cpu-unit.json --report-only
+
+      - name: Coverage of the integration tests
+        run: |
+          python3 tools/bootstrap.py run --component cpu -- gcovr --root . \
+            --add-tracefile 'build/coverage/integration-*.json' \
+            --json-summary build/coverage/cpu-integration.json
+          python3 tools/bootstrap.py run -- python tools/coverage_gate.py cpu \
+            build/coverage/cpu-integration.json --report-only
+
+      - name: Coverage of the differential tests
+        run: |
+          python3 tools/bootstrap.py run --component cpu -- gcovr --root . \
+            --add-tracefile 'build/coverage/differential-*.json' \
+            --json-summary build/coverage/cpu-differential.json
+          python3 tools/bootstrap.py run -- python tools/coverage_gate.py cpu \
+            build/coverage/cpu-differential.json --report-only
+
+      - name: The cpu gate
+        run: |
+          python3 tools/bootstrap.py run --component cpu -- gcovr --root . \
+            --add-tracefile 'build/coverage/unit-*.json' \
+            --add-tracefile 'build/coverage/integration-*.json' \
+            --add-tracefile 'build/coverage/differential-*.json' \
+            --json-summary build/coverage/cpu.json
+          python3 tools/bootstrap.py run -- python tools/coverage_gate.py cpu \
+            build/coverage/cpu.json
+
+  python-coverage:
+    name: python coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install venv
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends python3-venv
+
+      - name: Tools tests under coverage
+        run: python3 tools/bootstrap.py run -- coverage run -m pytest
+
+      - name: The python gate
+        run: |
+          python3 tools/bootstrap.py run -- coverage combine
+          python3 tools/bootstrap.py run -- coverage report
+          python3 tools/bootstrap.py run -- coverage json -o build/coverage/python.json
+          python3 tools/bootstrap.py run -- python tools/coverage_gate.py python \
+            build/coverage/python.json
+
+  cuda:
+    name: cuda compile only
+    runs-on: ubuntu-24.04
+    # GitHub's limit. ccache can't keep the device links, and each compiles its
+    # device code for every architecture.
+    timeout-minutes: 360
+    needs: changes
+    if: needs.changes.outputs.cpp == 'true'
+    env:
+      # ccache compiles the C, C++ and CUDA. pip installs nvcc afresh in each
+      # run, so ccache tells compilers apart by their contents, not their
+      # times.
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_COMPILERCHECK: content
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      CMAKE_CUDA_COMPILER_LAUNCHER: ccache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Ninja, ccache and venv
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ninja-build ccache python3-venv
+
+      # pip's download cache, so the CUDA wheels, and the cpu component's
+      # clang-tidy, download again only when their locks change.
+      - name: Restore the CUDA wheels
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pip
+          key: pip-cuda-${{ hashFiles('requirements/cuda.txt', 'requirements/cpu.txt') }}
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-cuda-release-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-cuda-release-
+
+      - name: Configure
+        run: python3 tools/bootstrap.py run --component cuda -- cmake --preset release
+
+      - name: Build
+        id: build
+        run: |
+          start=$(date +%s)
+          ccache --zero-stats
+          python3 tools/bootstrap.py run --component cuda -- cmake --build --preset release
+          ccache --show-stats
+          ccache --evict-older-than "$(( $(date +%s) - start + 60 ))s"
+
+      - name: Save the compiler cache
+        if: ${{ always() && steps.build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-cuda-release-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # The runner has no GPU: the release test preset leaves out the GPU
+      # tests, and the rest need none.
+      - name: Unit and integration tests, without a GPU
+        run: python3 tools/bootstrap.py run --component cuda -- ctest --preset release
+
+      # The code that only the CUDA build compiles, against that build's
+      # compile commands: the pre-push hook checks the rest against the CPU
+      # build. clang-tidy can't read nvcc's command lines, so the .cu files get
+      # formatting checks only. Runs even if the tests fail.
+      - name: clang-tidy on the code only the CUDA build compiles
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          git ls-files -z '*/backend/cuda/*.cpp' 'tests/gpu/*.cpp' |
+          xargs -0r python3 tools/bootstrap.py run --component cpu --
+          clang-tidy -p build/cuda/release --quiet

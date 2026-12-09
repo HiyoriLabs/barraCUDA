@@ -1,0 +1,11 @@
+--- a/swancom1.f
++++ b/swancom1.f
+@@ -1979,6 +1979,8 @@
+                   IX = JJ                                                 40.30
+                   IY = II                                                 40.30
+                 END IF                                                    40.30
++!               trace: the order in which the sweep visits the points
++                WRITE (0, '(4I6)') ITER, SWPDIR, IX, IY
+ 
+ !----------------------------------------------------------------------   40.22
+ !               The next while loop will guarantee execution within       40.22

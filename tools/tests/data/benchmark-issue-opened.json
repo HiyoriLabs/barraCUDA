@@ -1,0 +1,32 @@
+{
+ "action": "opened",
+ "issue": {
+  "url": "https://api.github.com/repos/HiyoriLabs/barraCUDA/issues/240",
+  "html_url": "https://github.com/HiyoriLabs/barraCUDA/issues/240",
+  "number": 240,
+  "title": "Benchmark: NVIDIA GeForce RTX 4090, Linux",
+  "user": {
+   "login": "a-submitter",
+   "type": "User"
+  },
+  "labels": [
+   {
+    "name": "benchmark",
+    "color": "f06028",
+    "description": "A community GPU benchmark result"
+   }
+  ],
+  "state": "open",
+  "author_association": "NONE",
+  "body": "### GPU\r\n\r\nNVIDIA GeForce RTX 4090\r\n\r\n### Platform\r\n\r\nLinux\r\n\r\n### Parity\r\n\r\nIdentical to the reference\r\n\r\n### Results\r\n\r\n**BarraCUDA on NVIDIA GeForce RTX 4090, Linux**\r\n\r\nEnd-to-end times of the README's study-size cases (214 x 111 meshes, stopped after 5 iterations), startup and I/O included.\r\n\r\n| One simulation | `calm` (s) | `wind` (s) |\r\n| --- | --- | --- |\r\n| Fortran SWAN, serial | 17.92 | 22.18 |\r\n| Fortran SWAN, OpenMP, 32 threads | 4.41 | 5.63 |\r\n| BarraCUDA, GPU (`--backend cuda`), mean of 3 | 2.29 | 3.10 |\r\n| BarraCUDA's speed-up over serial | 7.8x | 7.2x |\r\n| BarraCUDA's speed-up over OpenMP | 1.9x | 1.8x |\r\n\r\n| Parallel simulations | `calm` (simulations an hour) | `wind` (simulations an hour) |\r\n| --- | --- | --- |\r\n| BarraCUDA, GPU, 32 in parallel under MPS | 10627 | 8188 |\r\n| Fortran SWAN, 32 in parallel | 1878 | 1518 |\r\n| BarraCUDA's speed-up | 5.7x | 5.4x |\r\n\r\nBarraCUDA's parallel simulations: 32, as many as 85% of the GPU's free memory, 23980 MiB, holds at 618 MiB each, one simulation's measured peak.\r\n\r\n**Parity:** BarraCUDA wrote the same files as the reference SWAN, but for the start time in PRINT, in all 70 of its runs.\r\n\r\nGPU: NVIDIA GeForce RTX 4090, 24 GiB, driver 590.48.01 (CUDA 13.1), compute capability 8.9, power limit 450 W. CPU: AMD Ryzen 9 7950X 16-Core Processor, 16 cores, 32 threads. Memory: 62.6 GiB. Linux: Ubuntu 24.04.3 LTS, kernel 6.14.0-37-generic. Power: on AC power, CPU governor performance. BarraCUDA 51d8f73e0c9b, built with CUDA 13.5.\r\n\r\n### Results JSON\r\n\r\n```json\r\n{\"schema\":1,\"date\":\"2026-12-07\",\"platform\":\"linux\",\"os\":\"Ubuntu 24.04.3 LTS\",\"kernel\":\"6.14.0-37-generic\",\"cpu\":{\"model\":\"AMD Ryzen 9 7950X 16-Core Processor\",\"cores\":16,\"threads\":32},\"ram_gib\":62.6,\"power\":{\"ac\":true,\"profile\":null,\"energy_preference\":null,\"governor\":\"performance\"},\"gpu\":{\"name\":\"NVIDIA GeForce RTX 4090\",\"count\":1,\"vram_mib\":24564.0,\"driver\":\"590.48.01\",\"cuda\":\"13.1\",\"compute_capability\":\"8.9\",\"power_limit_w\":450.0,\"default_power_limit_w\":450.0,\"pcie\":\"gen 4 x16\"},\"barracuda\":\"51d8f73e0c9b4a2f6d1e8c7b5a3f2e1d0c9b8a7f\",\"cuda_toolkit\":\"13.5\",\"workload\":{\"cases\":[\"calm\",\"wind\"],\"grid\":[214,111],\"iterations\":5},\"cooldown\":{\"waited_s\":12.4,\"passed\":true,\"cpu_c\":52.0,\"gpu_c\":41.0},\"ensemble_sizing\":{\"runs\":32,\"limited_by\":\"GPU memory\",\"memory_share\":0.85,\"gpu_free_mib\":23980.0,\"run_gpu_mib\":618.0,\"host_free_mib\":58210,\"run_host_mib\":341.9},\"results\":{\"calm\":{\"bcuda_cuda_s\":[2.31,2.27,2.29],\"gpu_ensemble\":{\"runs\":32,\"makespan_s\":10.84,\"failed\":0,\"mps\":true,\"mps_attached\":32,\"gpu\":{\"memory_mib_max\":20120.0,\"sm_mhz_mean\":2610,\"power_w_mean\":402.5,\"temp_c_max\":68.0,\"power_capped\":0.412,\"heat_slowed\":0.0}},\"swan_serial_s\":17.92,\"swan_openmp_s\":4.41,\"openmp_threads\":32,\"cpu_ensemble\":{\"runs\":32,\"makespan_s\":61.35,\"failed\":0}},\"wind\":{\"bcuda_cuda_s\":[3.12,3.08,3.1],\"gpu_ensemble\":{\"runs\":32,\"makespan_s\":14.07,\"failed\":0,\"mps\":true,\"mps_attached\":32,\"gpu\":{\"memory_mib_max\":20120.0,\"sm_mhz_mean\":2610,\"power_w_mean\":402.5,\"temp_c_max\":68.0,\"power_capped\":0.412,\"heat_slowed\":0.0}},\"swan_serial_s\":22.18,\"swan_openmp_s\":5.63,\"openmp_threads\":32,\"cpu_ensemble\":{\"runs\":32,\"makespan_s\":75.9,\"failed\":0}}},\"parity\":{\"identical\":true,\"runs_compared\":70,\"differences\":[],\"unchecked\":[]},\"notes\":[],\"problems\":[],\"minutes\":{\"build\":7.9,\"measure\":4.1}}\r\n```\r\n\r\n### Notes\r\n\r\n_No response_\r\n"
+ },
+ "repository": {
+  "full_name": "HiyoriLabs/barraCUDA",
+  "private": false,
+  "default_branch": "main"
+ },
+ "sender": {
+  "login": "a-submitter",
+  "type": "User"
+ }
+}

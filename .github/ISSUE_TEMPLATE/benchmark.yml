@@ -1,0 +1,69 @@
+# The form that tools/community_bench.sh and tools/community_bench.ps1 fill in
+# through a link, and whose shape their issue.md takes for `gh issue create`.
+# tools/community_bench.py's FIELDS, PLATFORMS and PARITY name its ids, labels
+# and options, and tools/tests/test_community_bench.py checks that they agree.
+name: Benchmark result
+description: Submit what the community benchmark measured on your NVIDIA GPU.
+title: "Benchmark: "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for benchmarking BarraCUDA. `tools/community_bench.sh` (Linux) or
+        `tools/community_bench.ps1` (Windows) fills this form in from its run;
+        the README's Performance section says how to run it. Check the form, then
+        submit it. It holds your GPU, CPU, memory, operating system and power
+        state, and BarraCUDA's commit, but no host name, user name or path.
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: The GPU that BarraCUDA ran on.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux
+        - Windows (WSL 2)
+    validations:
+      required: true
+  - type: dropdown
+    id: parity
+    attributes:
+      label: Parity
+      description: >-
+        Whether BarraCUDA wrote the same files as the reference SWAN. A
+        difference is a bug in BarraCUDA: please submit it.
+      options:
+        - Identical to the reference
+        - Differs from the reference
+        - Not checked
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: >-
+        summary.md, from the run's directory in benchmark-results. If the link
+        left this empty, paste the file here.
+  - type: textarea
+    id: json
+    attributes:
+      label: Results JSON
+      description: >-
+        results.json, from the run's directory in benchmark-results, which
+        makes the result a row in the README's chart. If the link left this
+        empty, paste the file here.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else worth knowing, such as the cooling, or what else ran at the time.

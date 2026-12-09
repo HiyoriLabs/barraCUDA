@@ -1,0 +1,138 @@
+{
+ "workload": "ensemble",
+ "size": "tiny",
+ "note": "Checks the harness on --size tiny inputs: every kind of configuration, twice. Not a timing.",
+ "reps": 2,
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 2
+    }
+   ],
+   "family": ""
+  },
+  {
+   "name": "swan-pinned",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 2,
+     "placement": "physical"
+    }
+   ],
+   "family": "serial"
+  },
+  {
+   "name": "omp-1x2",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 2,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp"
+  },
+  {
+   "name": "mpi-1x2",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi"
+  },
+  {
+   "name": "mpi-1x2-thread",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "p-first",
+     "bind": "hwthread"
+    }
+   ],
+   "family": "mpi"
+  },
+  {
+   "name": "mpi-jac-1x2",
+   "pools": [
+    {
+     "program": "swan-mpi-jac",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi-jac"
+  },
+  {
+   "name": "bcuda-cpu-2",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 2
+    }
+   ],
+   "family": "bcuda-cpu"
+  },
+  {
+   "name": "gpu-1",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 1
+    }
+   ],
+   "family": "gpu"
+  },
+  {
+   "name": "gpu-2-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 2
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-2-shared",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 2
+    }
+   ],
+   "family": "gpu"
+  },
+  {
+   "name": "hybrid-2+2",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 2
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 2,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true
+  }
+ ]
+}

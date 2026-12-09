@@ -1,0 +1,363 @@
+! BarraCUDA
+! Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+!
+! SPDX-License-Identifier: GPL-3.0-or-later
+
+! Fortran I/O statements run by gfortran's own runtime, so that the
+! differential tests can run the same statement through fortran::Io and
+! compare. CMake generates io_probe.f90 from this file, putting in the item
+! list of every data transfer statement and the OPEN statements.
+!
+! An item list has n items, item j of type types(j): 1 is the CHARACTER
+! substring text(first(j):last(j)), 2 INTEGER ints(j), 3 REAL reals(j),
+! 4 DOUBLE PRECISION doubles(j) and 5 LOGICAL ints(j) /= 0. The implied DO of
+! an item's own type runs once and the others not at all, so one statement
+! transfers any sequence of types, with one call to the runtime per item, as
+! compiled code makes them.
+!
+! A format of length 0 means an unformatted transfer, and "*" a list-directed
+! one. With handled = 0 a statement has neither IOSTAT= nor IOMSG=, so that
+! an error ends the program.
+module io_probe
+    use, intrinsic :: iso_c_binding, only: c_char, c_double, c_float, c_int
+    implicit none
+    private
+    integer, parameter :: kCharacter = 1, kInteger = 2, kReal = 3, kDouble = 4, kLogical = 5
+    ! The length of the IOMSG and NAME buffers.
+    integer, parameter :: kMessage = 1024
+contains
+    subroutine from_c(c, s)
+        character(kind=c_char), intent(in) :: c(:)
+        character(len=*), intent(out) :: s
+        integer :: i
+        do i = 1, len(s)
+            s(i:i) = c(i)
+        end do
+    end subroutine
+
+    subroutine to_c(s, c)
+        character(len=*), intent(in) :: s
+        character(kind=c_char), intent(inout) :: c(:)
+        integer :: i
+        do i = 1, len(s)
+            c(i) = s(i:i)
+        end do
+    end subroutine
+
+    subroutine io_probe_write_internal(format, format_len, n, types, ints, reals, doubles, &
+            text, text_len, first, last, handled, record, record_len, iostat, iomsg) &
+            bind(c, name="io_probe_write_internal")
+        integer(c_int), value :: format_len, n, text_len, handled, record_len
+        character(kind=c_char), intent(in) :: format(format_len), text(text_len)
+        integer(c_int), intent(in) :: types(n), ints(n), first(n), last(n)
+        real(c_float), intent(in) :: reals(n)
+        real(c_double), intent(in) :: doubles(n)
+        character(kind=c_char), intent(inout) :: record(record_len)
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=format_len) :: f
+        character(len=text_len) :: t
+        character(len=record_len) :: r
+        character(len=kMessage) :: m
+        logical :: flags(n)
+        integer :: j, k
+        call from_c(format, f)
+        call from_c(text, t)
+        call from_c(record, r)
+        flags = ints /= 0
+        m = ' '
+        iostat = 0
+        if (f == '*') then
+            if (handled /= 0) then
+                write (r, *, iostat=iostat, iomsg=m) @io_list@
+            else
+                write (r, *) @io_list@
+            end if
+        else if (handled /= 0) then
+            write (r, f, iostat=iostat, iomsg=m) @io_list@
+        else
+            write (r, f) @io_list@
+        end if
+        call to_c(r, record)
+        call to_c(m, iomsg)
+    end subroutine
+
+    subroutine io_probe_read_internal(format, format_len, n, types, ints, reals, doubles, &
+            text, text_len, first, last, handled, record, record_len, iostat, iomsg) &
+            bind(c, name="io_probe_read_internal")
+        integer(c_int), value :: format_len, n, text_len, handled, record_len
+        character(kind=c_char), intent(in) :: format(format_len), record(record_len)
+        integer(c_int), intent(in) :: types(n), first(n), last(n)
+        integer(c_int), intent(inout) :: ints(n)
+        real(c_float), intent(inout) :: reals(n)
+        real(c_double), intent(inout) :: doubles(n)
+        character(kind=c_char), intent(inout) :: text(text_len)
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=format_len) :: f
+        character(len=text_len) :: t
+        ! The record, then a NUL. When an L field starts at the end of the
+        ! record, after libgfortran trims its trailing blanks, read_l looks at
+        ! the bytes past it. Without the NUL those are whatever is on the
+        ! stack, and the result changes from run to run.
+        character(len=record_len + 1) :: r
+        character(len=kMessage) :: m
+        logical :: flags(n)
+        integer :: j, k
+        call from_c(format, f)
+        call from_c(text, t)
+        call from_c(record, r(1:record_len))
+        r(record_len + 1:) = achar(0)
+        flags = ints /= 0
+        m = ' '
+        iostat = 0
+        if (f == '*') then
+            if (handled /= 0) then
+                read (r(1:record_len), *, iostat=iostat, iomsg=m) @io_list@
+            else
+                read (r(1:record_len), *) @io_list@
+            end if
+        else if (handled /= 0) then
+            read (r(1:record_len), f, iostat=iostat, iomsg=m) @io_list@
+        else
+            read (r(1:record_len), f) @io_list@
+        end if
+        where (types == kLogical) ints = merge(1, 0, flags)
+        call to_c(t, text)
+        call to_c(m, iomsg)
+    end subroutine
+
+    subroutine io_probe_write_unit(unit, rec, format, format_len, n, types, ints, reals, &
+            doubles, text, text_len, first, last, handled, iostat, iomsg) &
+            bind(c, name="io_probe_write_unit")
+        integer(c_int), value :: unit, rec, format_len, n, text_len, handled
+        character(kind=c_char), intent(in) :: format(format_len), text(text_len)
+        integer(c_int), intent(in) :: types(n), ints(n), first(n), last(n)
+        real(c_float), intent(in) :: reals(n)
+        real(c_double), intent(in) :: doubles(n)
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=format_len) :: f
+        character(len=text_len) :: t
+        character(len=kMessage) :: m
+        logical :: flags(n)
+        integer :: j, k
+        call from_c(format, f)
+        call from_c(text, t)
+        flags = ints /= 0
+        m = ' '
+        iostat = 0
+        if (format_len == 0) then
+            if (rec /= 0) then
+                if (handled /= 0) then
+                    write (unit, rec=rec, iostat=iostat, iomsg=m) @io_list@
+                else
+                    write (unit, rec=rec) @io_list@
+                end if
+            else if (handled /= 0) then
+                write (unit, iostat=iostat, iomsg=m) @io_list@
+            else
+                write (unit) @io_list@
+            end if
+        else if (f == '*') then
+            if (handled /= 0) then
+                write (unit, *, iostat=iostat, iomsg=m) @io_list@
+            else
+                write (unit, *) @io_list@
+            end if
+        else if (rec /= 0) then
+            if (handled /= 0) then
+                write (unit, f, rec=rec, iostat=iostat, iomsg=m) @io_list@
+            else
+                write (unit, f, rec=rec) @io_list@
+            end if
+        else if (handled /= 0) then
+            write (unit, f, iostat=iostat, iomsg=m) @io_list@
+        else
+            write (unit, f) @io_list@
+        end if
+        call to_c(m, iomsg)
+    end subroutine
+
+    subroutine io_probe_read_unit(unit, rec, format, format_len, n, types, ints, reals, &
+            doubles, text, text_len, first, last, handled, iostat, iomsg) &
+            bind(c, name="io_probe_read_unit")
+        integer(c_int), value :: unit, rec, format_len, n, text_len, handled
+        character(kind=c_char), intent(in) :: format(format_len)
+        integer(c_int), intent(in) :: types(n), first(n), last(n)
+        integer(c_int), intent(inout) :: ints(n)
+        real(c_float), intent(inout) :: reals(n)
+        real(c_double), intent(inout) :: doubles(n)
+        character(kind=c_char), intent(inout) :: text(text_len)
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=format_len) :: f
+        character(len=text_len) :: t
+        character(len=kMessage) :: m
+        logical :: flags(n)
+        integer :: j, k
+        call from_c(format, f)
+        call from_c(text, t)
+        flags = ints /= 0
+        m = ' '
+        iostat = 0
+        if (format_len == 0) then
+            if (rec /= 0) then
+                if (handled /= 0) then
+                    read (unit, rec=rec, iostat=iostat, iomsg=m) @io_list@
+                else
+                    read (unit, rec=rec) @io_list@
+                end if
+            else if (handled /= 0) then
+                read (unit, iostat=iostat, iomsg=m) @io_list@
+            else
+                read (unit) @io_list@
+            end if
+        else if (f == '*') then
+            if (handled /= 0) then
+                read (unit, *, iostat=iostat, iomsg=m) @io_list@
+            else
+                read (unit, *) @io_list@
+            end if
+        else if (rec /= 0) then
+            if (handled /= 0) then
+                read (unit, f, rec=rec, iostat=iostat, iomsg=m) @io_list@
+            else
+                read (unit, f, rec=rec) @io_list@
+            end if
+        else if (handled /= 0) then
+            read (unit, f, iostat=iostat, iomsg=m) @io_list@
+        else
+            read (unit, f) @io_list@
+        end if
+        where (types == kLogical) ints = merge(1, 0, flags)
+        call to_c(t, text)
+        call to_c(m, iomsg)
+    end subroutine
+
+    ! OPEN with the specifiers whose bits are set in mask: 1 FILE=, 2 STATUS=,
+    ! 4 FORM=, 8 ACCESS=, 16 ACTION=, 32 POSITION= and 64 RECL=.
+    subroutine io_probe_open(unit, mask, file, file_len, status, status_len, form, form_len, &
+            access, access_len, action, action_len, position, position_len, recl, handled, &
+            iostat, iomsg) bind(c, name="io_probe_open")
+        integer(c_int), value :: unit, mask, file_len, status_len, form_len, access_len
+        integer(c_int), value :: action_len, position_len, recl, handled
+        character(kind=c_char), intent(in) :: file(file_len), status(status_len)
+        character(kind=c_char), intent(in) :: form(form_len), access(access_len)
+        character(kind=c_char), intent(in) :: action(action_len), position(position_len)
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=file_len) :: fi
+        character(len=status_len) :: st
+        character(len=form_len) :: fm
+        character(len=access_len) :: ac
+        character(len=action_len) :: at
+        character(len=position_len) :: ps
+        integer :: rl
+        character(len=kMessage) :: m
+        call from_c(file, fi)
+        call from_c(status, st)
+        call from_c(form, fm)
+        call from_c(access, ac)
+        call from_c(action, at)
+        call from_c(position, ps)
+        rl = recl
+        m = ' '
+        iostat = 0
+        if (handled /= 0) then
+            select case (mask)
+@open_handled@
+            end select
+        else
+            select case (mask)
+@open_unhandled@
+            end select
+        end if
+        call to_c(m, iomsg)
+    end subroutine
+
+    ! CLOSE, with STATUS= unless status_len is 0.
+    subroutine io_probe_close(unit, status, status_len, handled, iostat, iomsg) &
+            bind(c, name="io_probe_close")
+        integer(c_int), value :: unit, status_len, handled
+        character(kind=c_char), intent(in) :: status(status_len)
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=status_len) :: st
+        character(len=kMessage) :: m
+        call from_c(status, st)
+        m = ' '
+        iostat = 0
+        if (status_len == 0) then
+            if (handled /= 0) then
+                close (unit, iostat=iostat, iomsg=m)
+            else
+                close (unit)
+            end if
+        else if (handled /= 0) then
+            close (unit, status=st, iostat=iostat, iomsg=m)
+        else
+            close (unit, status=st)
+        end if
+        call to_c(m, iomsg)
+    end subroutine
+
+    ! REWIND for statement 1, BACKSPACE for 2 and FLUSH for 3.
+    subroutine io_probe_position(statement, unit, handled, iostat, iomsg) &
+            bind(c, name="io_probe_position")
+        integer(c_int), value :: statement, unit, handled
+        integer(c_int), intent(out) :: iostat
+        character(kind=c_char), intent(inout) :: iomsg(kMessage)
+        character(len=kMessage) :: m
+        m = ' '
+        iostat = 0
+        select case (statement)
+        case (1)
+            if (handled /= 0) then
+                rewind (unit, iostat=iostat, iomsg=m)
+            else
+                rewind (unit)
+            end if
+        case (2)
+            if (handled /= 0) then
+                backspace (unit, iostat=iostat, iomsg=m)
+            else
+                backspace (unit)
+            end if
+        case (3)
+            if (handled /= 0) then
+                flush (unit, iostat=iostat, iomsg=m)
+            else
+                flush (unit)
+            end if
+        end select
+        call to_c(m, iomsg)
+    end subroutine
+
+    ! INQUIRE by unit, or by file when file_len is positive.
+    subroutine io_probe_inquire(unit, file, file_len, exist, opened, number, name) &
+            bind(c, name="io_probe_inquire")
+        integer(c_int), value :: unit, file_len
+        character(kind=c_char), intent(in) :: file(file_len)
+        integer(c_int), intent(out) :: exist, opened, number
+        character(kind=c_char), intent(inout) :: name(kMessage)
+        character(len=file_len) :: fi
+        character(len=kMessage) :: nm
+        logical :: ex, op
+        integer :: nb
+        call from_c(file, fi)
+        nm = ' '
+        ex = .false.
+        op = .false.
+        nb = -2
+        if (file_len > 0) then
+            inquire (file=fi, exist=ex, opened=op, number=nb, name=nm)
+        else
+            inquire (unit=unit, exist=ex, opened=op, number=nb, name=nm)
+        end if
+        exist = merge(1, 0, ex)
+        opened = merge(1, 0, op)
+        number = nb
+        call to_c(nm, name)
+    end subroutine
+end module

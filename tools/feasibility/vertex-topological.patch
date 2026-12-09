@@ -1,0 +1,89 @@
+--- a/SwanVertlist.f90
++++ b/SwanVertlist.f90
+@@ -113,6 +113,13 @@
+     integer, dimension(:)  , allocatable :: fill     ! auxiliary ptr array
+     integer, dimension(:)  , allocatable :: level    ! graph levels
+     integer, dimension(:)  , allocatable :: pos      ! vertex position in vlist
++    integer(kind=8)                      :: seed     ! vertex-order experiment: state of the random number generator
++    character(len=20)                    :: seedtx   ! vertex-order experiment: SWAN_VERTEX_SEED, its first state
++    integer                              :: nready   ! vertex-order experiment: number of vertices ready to visit
++    integer, dimension(:)  , allocatable :: npred    ! vertex-order experiment: neighbours a vertex still waits for
++    integer, dimension(:)  , allocatable :: order    ! vertex-order experiment: the new order
++    integer, dimension(:)  , allocatable :: place    ! vertex-order experiment: position in SWAN's order
++    integer, dimension(:)  , allocatable :: ready    ! vertex-order experiment: vertices ready to visit
+     !
+     real, dimension(:,:), allocatable    :: dist     ! distance of each point with respect to reference point
+     !
+@@ -377,6 +384,72 @@
+        deallocate(fill)
+        !
+     enddo
++    !
++    ! vertex-order experiment: visit the vertices in a random order that keeps SWAN's
++    ! order of every two vertices of a cell, and only that: a random topological order
++    ! of the graph that joins the vertices of each cell, directed as SWAN visits them.
++    ! Each sweep becomes one front. A vertex waits for each neighbour SWAN visits
++    ! first, once for each cell they share. The minimal standard generator picks the
++    ! next of the vertices ready to visit; it starts from SWAN_VERTEX_SEED, or 1
++    !
++    seed = 1
++    call get_environment_variable ( 'SWAN_VERTEX_SEED', seedtx, status=istat )
++    if ( istat == 0 ) read (seedtx,*) seed
++    allocate (npred(nverts), order(nverts), place(nverts), ready(nverts))
++    do swpdir = 1, nsweep
++       do j = 1, nverts
++          place(flist(j,swpdir)) = j
++       enddo
++       npred = 0
++       do k = 1, nverts
++          do jc = 1, vert(k)%noc
++             icell = vert(k)%cell(jc)%atti(CELLID)
++             v(1) = cell(icell)%atti(CELLV1)
++             v(2) = cell(icell)%atti(CELLV2)
++             v(3) = cell(icell)%atti(CELLV3)
++             do l = 1, 3
++                if ( place(v(l)) < place(k) ) npred(k) = npred(k) + 1
++             enddo
++          enddo
++       enddo
++       nready = 0
++       do j = 1, nverts
++          k = flist(j,swpdir)
++          if ( npred(k) == 0 ) then
++             nready        = nready + 1
++             ready(nready) = k
++          endif
++       enddo
++       do j = 1, nverts
++          seed = mod( 48271_8*seed, 2147483647_8 )
++          l    = 1 + int( mod( seed, int(nready,8) ) )
++          k    = ready(l)
++          ready(l) = ready(nready)
++          nready   = nready - 1
++          order(j) = k
++          do jc = 1, vert(k)%noc
++             icell = vert(k)%cell(jc)%atti(CELLID)
++             v(1) = cell(icell)%atti(CELLV1)
++             v(2) = cell(icell)%atti(CELLV2)
++             v(3) = cell(icell)%atti(CELLV3)
++             do l = 1, 3
++                m = v(l)
++                if ( place(m) > place(k) ) then
++                   npred(m) = npred(m) - 1
++                   if ( npred(m) == 0 ) then
++                      nready        = nready + 1
++                      ready(nready) = m
++                   endif
++                endif
++             enddo
++          enddo
++       enddo
++       flist(:,swpdir) = order
++       nfront(swpdir)  = 1
++       fptr(1,swpdir)  = 1
++       fptr(2,swpdir)  = nverts + 1
++    enddo
++    deallocate (npred, order, place, ready)
+ !FXFRO    ! first, determine number of threads
+ !FXFRO    !
+ !FXFRO    nth = 1

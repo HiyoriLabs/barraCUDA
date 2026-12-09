@@ -1,0 +1,16 @@
+# Per-worktree environment and state from tools/bootstrap.py.
+/.venv/
+/.build/
+# Build trees: build/<component>/<preset>.
+/build/
+# The community benchmark's results (tools/community_bench.sh and .ps1).
+/benchmark-results/
+# Local CMake presets, such as a build for this machine's GPU.
+/CMakeUserPresets.json
+# Python caches and coverage data.
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*

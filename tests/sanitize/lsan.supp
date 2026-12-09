@@ -1,0 +1,31 @@
+# LeakSanitizer suppressions for the tests of the sanitize preset, whose test
+# preset passes this file in LSAN_OPTIONS. The sanitizers check BarraCUDA's
+# C++; these leaks are in the Fortran and the runtime that the differential
+# tests run in the same process. An entry suppresses a leak when it matches a
+# function, source file or library anywhere in the leak's allocation stack.
+# A leading ^ anchors it at the start of the name, so SWREAD's entry matches
+# swread_ and GCC's clones of it, such as swread_.cold, but not the port's
+# barracuda::swan::swread or the path of its test, swread_test.cpp.
+
+# SWAN 41.51 allocates linked-list nodes and arrays that it drops without
+# freeing. The reference may not change.
+leak:^bcfile_
+leak:^bcwamn_
+leak:^retstp_
+leak:^sinpgr_
+leak:^swanbndstruc_
+leak:^swanbpntlist_
+leak:^swbcpt_
+leak:^swboun_
+leak:^swprep_
+leak:^swread_
+leak:^swreoq_
+leak:^swreps_
+
+# The tests' own Fortran, which loads SWAN's linked lists and drops the nodes
+# it replaces.
+leak:/tests/differential/*.f90$
+
+# libgfortran never frees some of its own allocations, such as the C locale of
+# an OPEN statement.
+leak:libgfortran.so

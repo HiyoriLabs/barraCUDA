@@ -1,0 +1,54 @@
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Fetches the upstream sources that development sessions cannot download
+# (SourceForge, gitlab.inria.fr and NOAA's BlueTopo bucket) into the private
+# upstream-sources release. tools/upstream_sources.py describes what it fetches
+# and how each file is checked. A re-run resumes: assets that are already
+# attached are checked against their digests and kept.
+name: upstream-sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      core_math_commit:
+        description: >-
+          CORE-MATH commit to archive, as a full SHA, or HEAD for the head of
+          its default branch. Empty archives the commit pinned in
+          third_party/sources.json.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-sources
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write # create the release and attach its assets
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch, check and attach the sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CORE_MATH_COMMIT: ${{ inputs.core_math_commit }}
+        run: >-
+          python3 tools/upstream_sources.py fetch
+          --sources third_party/sources.json
+          --release upstream-sources
+          --target "$GITHUB_SHA"
+          --work "$RUNNER_TEMP/upstream"
+          --core-math-commit "$CORE_MATH_COMMIT"
+          --manifest "sources-manifest-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"

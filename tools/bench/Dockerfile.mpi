@@ -1,0 +1,31 @@
+# BarraCUDA
+# Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The toolchain image with Open MPI, for SWAN's MPI build, which the CPU/GPU
+# benchmark (docs/benchmarks.md) measures as a baseline. Nothing else changes:
+# the install adds no compiler and keeps the pinned gcc-13, gfortran-13 and
+# libgfortran5, which the build checks. The benchmark runs every
+# configuration in this one image.
+#
+#   docker build -f tools/bench/Dockerfile.mpi -t barracuda-mpi tools/bench
+FROM barracuda-toolchain
+
+ARG OPENMPI_VERSION=4.1.6-7ubuntu2
+USER root
+RUN before="$(dpkg-query -W gcc-13 g++-13 gfortran-13 libgfortran5)" \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        "libopenmpi-dev=${OPENMPI_VERSION}" "openmpi-bin=${OPENMPI_VERSION}" \
+        "libopenmpi3t64=${OPENMPI_VERSION}" "openmpi-common=${OPENMPI_VERSION}" \
+    && rm -rf /var/lib/apt/lists/* \
+    && test "$before" = "$(dpkg-query -W gcc-13 g++-13 gfortran-13 libgfortran5)"
+USER 1000:1000
+
+# Open MPI in a container: Docker's /dev/shm holds 64 MB and its default
+# seccomp profile blocks the cross-memory attach that the shared-memory
+# transport uses for large messages, so keep its files in /tmp and copy.
+ENV OMPI_MCA_btl_vader_backing_directory=/tmp \
+    OMPI_MCA_btl_vader_single_copy_mechanism=none \
+    OMPI_FC=gfortran-13

@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "date": "2026-12-06",
+ "platform": "windows",
+ "os": "Microsoft Windows 11 Pro 26H2 (build 26300)",
+ "kernel": "6.18.58.1-microsoft-standard-WSL2",
+ "cpu": {
+  "model": "AMD Ryzen 9 9900X 12-Core Processor",
+  "cores": 12,
+  "threads": 24
+ },
+ "ram_gib": 63.6,
+ "power": {
+  "ac": null,
+  "profile": "Balanced",
+  "energy_preference": null,
+  "governor": null
+ },
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 3080 Ti",
+  "count": 1,
+  "vram_mib": 12288.0,
+  "driver": "610.88",
+  "cuda": null,
+  "compute_capability": "8.6",
+  "power_limit_w": 350.0,
+  "default_power_limit_w": 350.0,
+  "pcie": "gen 4 x16"
+ },
+ "barracuda": "b39fa8bd1b9ca4fc18ea25a412c67d79bdcbc9da",
+ "cuda_toolkit": "13.5",
+ "workload": {
+  "cases": [
+   "calm",
+   "wind"
+  ],
+  "grid": [
+   214,
+   111
+  ],
+  "iterations": 5
+ },
+ "cooldown": {
+  "waited_s": 10.1,
+  "passed": true,
+  "cpu_c": null,
+  "gpu_c": 52.0
+ },
+ "ensemble_sizing": {
+  "runs": 14,
+  "limited_by": "GPU memory",
+  "memory_share": 0.85,
+  "gpu_free_mib": 10593.0,
+  "run_gpu_mib": 616.0,
+  "host_free_mib": 30060,
+  "run_host_mib": 357.1
+ },
+ "results": {
+  "calm": {
+   "bcuda_cuda_s": [
+    3.19,
+    3.12,
+    3.12
+   ],
+   "gpu_ensemble": {
+    "runs": 14,
+    "makespan_s": 37.17,
+    "failed": 0,
+    "mps": false,
+    "mps_attached": null,
+    "gpu": {
+     "memory_mib_max": 9884.0,
+     "sm_mhz_mean": 1935,
+     "power_w_mean": 176.8,
+     "temp_c_max": 68.0,
+     "power_capped": 0.0,
+     "heat_slowed": 0.0
+    }
+   },
+   "swan_serial_s": 11.51,
+   "swan_openmp_s": 1.81,
+   "openmp_threads": 24,
+   "cpu_ensemble": {
+    "runs": 24,
+    "makespan_s": 22.74,
+    "failed": 0
+   }
+  },
+  "wind": {
+   "bcuda_cuda_s": [
+    4.4,
+    4.39,
+    4.41
+   ],
+   "gpu_ensemble": {
+    "runs": 14,
+    "makespan_s": 57.59,
+    "failed": 0,
+    "mps": false,
+    "mps_attached": null,
+    "gpu": {
+     "memory_mib_max": 10122.0,
+     "sm_mhz_mean": 1935,
+     "power_w_mean": 179.5,
+     "temp_c_max": 70.0,
+     "power_capped": 0.0,
+     "heat_slowed": 0.0
+    }
+   },
+   "swan_serial_s": 14.35,
+   "swan_openmp_s": 2.46,
+   "openmp_threads": 24,
+   "cpu_ensemble": {
+    "runs": 24,
+    "makespan_s": 28.09,
+    "failed": 0
+   }
+  }
+ },
+ "parity": {
+  "identical": true,
+  "runs_compared": 34,
+  "differences": [],
+  "unchecked": []
+ },
+ "notes": [
+  "NVIDIA's Multi-Process Service isn't available here, as on WSL 2, so the GPU's parallel simulations shared it by time-slicing, unlike the README's."
+ ],
+ "problems": [],
+ "minutes": {
+  "build": 7.9,
+  "measure": 3.5
+ }
+}

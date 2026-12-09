@@ -1,0 +1,37 @@
+--- a/SwanVertlist.f90
++++ b/SwanVertlist.f90
+@@ -113,6 +113,8 @@
+     integer, dimension(:)  , allocatable :: fill     ! auxiliary ptr array
+     integer, dimension(:)  , allocatable :: level    ! graph levels
+     integer, dimension(:)  , allocatable :: pos      ! vertex position in vlist
++    integer(kind=8)                      :: seed     ! vertex-order experiment: state of the random number generator
++    character(len=20)                    :: seedtx   ! vertex-order experiment: SWAN_VERTEX_SEED, its first state
+     !
+     real, dimension(:,:), allocatable    :: dist     ! distance of each point with respect to reference point
+     !
+@@ -377,6 +379,25 @@
+        deallocate(fill)
+        !
+     enddo
++    !
++    ! vertex-order experiment: visit the vertices of each front, which is one graph
++    ! level (nlpf = 1), in a random order: a Fisher-Yates shuffle with the minimal
++    ! standard generator, which starts from SWAN_VERTEX_SEED, or 1
++    !
++    seed = 1
++    call get_environment_variable ( 'SWAN_VERTEX_SEED', seedtx, status=istat )
++    if ( istat == 0 ) read (seedtx,*) seed
++    do swpdir = 1, nsweep
++       do ifront = 1, nfront(swpdir)
++          do j = fptr(ifront+1,swpdir)-1, fptr(ifront,swpdir)+1, -1
++             seed = mod( 48271_8*seed, 2147483647_8 )
++             k    = fptr(ifront,swpdir) + int( mod( seed, int(j-fptr(ifront,swpdir)+1,8) ) )
++             itmp            = flist(j,swpdir)
++             flist(j,swpdir) = flist(k,swpdir)
++             flist(k,swpdir) = itmp
++          enddo
++       enddo
++    enddo
+ !FXFRO    ! first, determine number of threads
+ !FXFRO    !
+ !FXFRO    nth = 1

@@ -1,0 +1,403 @@
+{
+ "workload": "large",
+ "note": "Stage 1 of the single large simulation: OpenMP and MPI candidates on s04.",
+ "unit": "job",
+ "reps": 1,
+ "cooldown": {
+  "cpu_c": 65,
+  "gpu_c": 60,
+  "max_wait": 120
+ },
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 1
+    }
+   ],
+   "family": "",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-4-close",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 4,
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-4-spread",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 4,
+     "bind": "spread"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-6-close",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 6,
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-6-spread",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 6,
+     "bind": "spread"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-8-close",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 8,
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-8-spread",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 8,
+     "bind": "spread"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-12-close",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 12,
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-12-spread",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 12,
+     "bind": "spread"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-14-close",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 14,
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-14-spread",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 14,
+     "bind": "spread"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-20-close",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 20,
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-20-spread",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 20,
+     "bind": "spread"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "omp-6-p",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 6,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ],
+   "note": "one thread a P core"
+  },
+  {
+   "name": "omp-12-p",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 12,
+     "placement": "p-first",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "jobs": [
+    "s04"
+   ],
+   "note": "both threads of each P core"
+  },
+  {
+   "name": "mpi-2",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-4",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 4,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-6",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 6,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-8",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 8,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-12",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 12,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-14",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 14,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-20-thread",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 20,
+     "placement": "physical",
+     "bind": "hwthread"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ]
+  },
+  {
+   "name": "mpi-12-p",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 12,
+     "placement": "p-first",
+     "bind": "hwthread"
+    }
+   ],
+   "family": "mpi",
+   "jobs": [
+    "s04"
+   ],
+   "note": "both threads of each P core"
+  },
+  {
+   "name": "mpi-jac-14",
+   "pools": [
+    {
+     "program": "swan-mpi-jac",
+     "workers": 1,
+     "ranks": 14,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi-jac",
+   "jobs": [
+    "s04"
+   ],
+   "note": "block Jacobi: not parity-equivalent"
+  },
+  {
+   "name": "mpi-jac-20-thread",
+   "pools": [
+    {
+     "program": "swan-mpi-jac",
+     "workers": 1,
+     "ranks": 20,
+     "placement": "physical",
+     "bind": "hwthread"
+    }
+   ],
+   "family": "mpi-jac",
+   "jobs": [
+    "s04"
+   ],
+   "note": "block Jacobi: not parity-equivalent"
+  }
+ ]
+}

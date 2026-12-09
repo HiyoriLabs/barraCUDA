@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "date": "2026-12-06",
+ "platform": "linux",
+ "os": "Ubuntu 22.04.5 LTS",
+ "kernel": "6.8.0-149-generic",
+ "cpu": {
+  "model": "13th Gen Intel(R) Core(TM) i9-13900H",
+  "cores": 14,
+  "threads": 20
+ },
+ "ram_gib": 31.0,
+ "power": {
+  "ac": true,
+  "profile": "performance",
+  "energy_preference": [
+   "performance"
+  ],
+  "governor": "powersave"
+ },
+ "gpu": {
+  "name": "NVIDIA RTX 5000 Ada Generation Laptop GPU",
+  "count": 1,
+  "vram_mib": 16376.0,
+  "driver": "595.112.07",
+  "cuda": "13.2",
+  "compute_capability": "8.9",
+  "power_limit_w": 80.0,
+  "default_power_limit_w": 80.0,
+  "pcie": "gen 4 x16"
+ },
+ "barracuda": "9843fe53773891e323dc6cfb02881b3aef6742d5",
+ "cuda_toolkit": "13.5",
+ "workload": {
+  "cases": [
+   "calm",
+   "wind"
+  ],
+  "grid": [
+   214,
+   111
+  ],
+  "iterations": 5
+ },
+ "cooldown": {
+  "waited_s": 25.1,
+  "passed": true,
+  "cpu_c": 64.0,
+  "gpu_c": 50.0
+ },
+ "ensemble_sizing": {
+  "runs": 20,
+  "limited_by": "GPU memory",
+  "memory_share": 0.85,
+  "gpu_free_mib": 15278.0,
+  "run_gpu_mib": 626.0,
+  "host_free_mib": 23775,
+  "run_host_mib": 347.3
+ },
+ "results": {
+  "calm": {
+   "bcuda_cuda_s": [
+    3.4,
+    3.24,
+    3.22
+   ],
+   "gpu_ensemble": {
+    "runs": 20,
+    "makespan_s": 12.87,
+    "failed": 0,
+    "mps": true,
+    "mps_attached": 20,
+    "gpu": {
+     "memory_mib_max": 12268.0,
+     "sm_mhz_mean": 1755,
+     "power_w_mean": 67.2,
+     "temp_c_max": 61.0,
+     "power_capped": 0.797,
+     "heat_slowed": 0.062
+    }
+   },
+   "swan_serial_s": 23.57,
+   "swan_openmp_s": 7.05,
+   "openmp_threads": 20,
+   "cpu_ensemble": {
+    "runs": 20,
+    "makespan_s": 68.27,
+    "failed": 0
+   }
+  },
+  "wind": {
+   "bcuda_cuda_s": [
+    4.62,
+    4.55,
+    4.57
+   ],
+   "gpu_ensemble": {
+    "runs": 20,
+    "makespan_s": 16.73,
+    "failed": 0,
+    "mps": true,
+    "mps_attached": 20,
+    "gpu": {
+     "memory_mib_max": 12565.0,
+     "sm_mhz_mean": 1754,
+     "power_w_mean": 71.0,
+     "temp_c_max": 64.0,
+     "power_capped": 0.964,
+     "heat_slowed": 0.157
+    }
+   },
+   "swan_serial_s": 28.66,
+   "swan_openmp_s": 9.02,
+   "openmp_threads": 20,
+   "cpu_ensemble": {
+    "runs": 20,
+    "makespan_s": 83.32,
+    "failed": 0
+   }
+  }
+ },
+ "parity": {
+  "identical": true,
+  "runs_compared": 46,
+  "differences": [],
+  "unchecked": []
+ },
+ "notes": [],
+ "problems": [],
+ "minutes": {
+  "build": 0.0,
+  "measure": 5.0
+ }
+}

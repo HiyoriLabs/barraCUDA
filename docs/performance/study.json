@@ -1,0 +1,32 @@
+{
+  "title": "BarraCUDA against Fortran SWAN on one laptop",
+  "subtitle": "Speed-up, higher is better. RTX 5000 Ada Generation Laptop GPU (16 GB, 80 W) and Core i9-13900H (20 threads), on AC, 5 and 6 December 2026",
+  "source": "docs/benchmarks.md, Results (5 and 6 December 2026)",
+  "panels": [
+    {
+      "title": "Parallel simulations, CPU and GPU fully loaded: the study's 48",
+      "baseline": "Fortran SWAN as the study runs it, 19 in parallel: about 150 finish per hour",
+      "explain": "Each bar: how many times as many simulations finish in the same time",
+      "bars": [
+        {"label": "Fortran SWAN, 19 in parallel", "ratio": 1.0, "kind": "swan"},
+        {"label": "Fortran SWAN, OpenMP, 10 in parallel × 2 threads", "ratio": 1.04, "kind": "swan-omp"},
+        {"label": "Fortran SWAN, MPI, 10 in parallel × 2 processes", "ratio": 0.66, "kind": "swan-inexact"},
+        {"label": "BarraCUDA, CPU, 19 in parallel", "ratio": 1.1, "kind": "bcuda-cpu"},
+        {"label": "BarraCUDA, GPU, 10 in parallel under MPS", "ratio": 11.88, "kind": "gpu"}
+      ]
+    },
+    {
+      "title": "One large simulation: 381,365 nodes, end to end",
+      "baseline": "Fortran SWAN, serial",
+      "baseline_s": 323.09,
+      "bars": [
+        {"label": "Fortran SWAN, serial", "s": 323.09, "kind": "swan"},
+        {"label": "Fortran SWAN, OpenMP, 6 threads", "s": 72.42, "kind": "swan-omp"},
+        {"label": "Fortran SWAN, MPI, 12 processes", "s": 42.48, "kind": "swan-inexact"},
+        {"label": "BarraCUDA, CPU", "s": 173.66, "kind": "bcuda-cpu"},
+        {"label": "BarraCUDA, GPU", "s": 16.51, "kind": "gpu"}
+      ]
+    }
+  ],
+  "footnote": "Every configuration but MPI writes the same files as serial SWAN, byte for byte."
+}

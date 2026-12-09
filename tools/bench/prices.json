@@ -1,0 +1,57 @@
+{
+ "note": "Documented prices for the cost of a study (tools/bench.py summary --prices). The host's cost an hour is its price over three years of full use, plus electricity at the assumed draw below; draws are assumptions, not measurements. The cloud prices give break-even rates only: no configuration here ran on them.",
+ "host": {
+  "name": "Dell Precision 5680: Core i9-13900H, 32 GB, RTX 5000 Ada Generation Laptop GPU 16 GB",
+  "price_usd": 6351.35,
+  "price_source": "PCMag, Dell Precision 5680 review, the review unit's price at press time (i9-13900H, 32 GB, 2 x 512 GB SSD, 4K OLED touch, RTX 5000 Ada 16 GB): https://uk.pcmag.com/laptops/148494/dell-precision-5680",
+  "price_date": "2023-09-03",
+  "price_check": "Notebookcheck's review gives about $6,500 for a similar configuration (2023-08-18): https://www.notebookcheck.net/Dell-Precision-5680-review-Ada-Lovelace-dominates-on-workstations.741263.0.html",
+  "life_years": 3,
+  "watts_cpu_busy": 76.0,
+  "watts_gpu_busy": 156.0,
+  "watts_source": "Assumed: the i9-13900H's sustained package limit PL1 of 56 W (Notebookcheck, as above) plus 20 W for the rest of the laptop; with the GPU busy, its default power limit of 80 W (nvidia-smi, power.default_limit) as well."
+ },
+ "electricity": {
+  "usd_per_kwh": 0.1819,
+  "source": "U.S. EIA, Electric Power Monthly, Table 5.6.B, average residential price, U.S. total, year to date through September 2026 (18.19 cents/kWh): https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_b",
+  "date": "2026-11-24"
+ },
+ "cloud": [
+  {
+   "name": "AWS c7i.48xlarge: 96-core Xeon (Sapphire Rapids), 192 vCPU, 384 GiB",
+   "usd_per_hour": 8.568,
+   "source": "https://instances.vantage.sh/aws/ec2/c7i.48xlarge (AWS on-demand, Linux)",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "AWS hpc7a.96xlarge: 192-core EPYC (Genoa), 768 GiB, 300 Gbps EFA",
+   "usd_per_hour": 9.079,
+   "source": "https://instances.vantage.sh/aws/ec2/hpc7a.96xlarge (AWS on-demand, Linux)",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "AWS g6.xlarge: one L4 24 GB, 4 vCPU",
+   "usd_per_hour": 0.805,
+   "source": "https://instances.vantage.sh/aws/ec2/g6.xlarge (AWS on-demand, Linux)",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "AWS g6e.xlarge: one L40S 48 GB, 4 vCPU",
+   "usd_per_hour": 1.861,
+   "source": "https://instances.vantage.sh/aws/ec2/g6e.xlarge (AWS on-demand, Linux)",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "AWS p5.4xlarge: one H100 80 GB, 16 vCPU",
+   "usd_per_hour": 6.88,
+   "source": "https://instances.vantage.sh/aws/ec2/p5.4xlarge (AWS on-demand, Linux)",
+   "date": "2026-12-03"
+  },
+  {
+   "name": "AWS p5.48xlarge: eight H100 80 GB, 192 vCPU",
+   "usd_per_hour": 55.04,
+   "source": "https://instances.vantage.sh/aws/ec2/p5.48xlarge (AWS on-demand, Linux)",
+   "date": "2026-12-03"
+  }
+ ]
+}

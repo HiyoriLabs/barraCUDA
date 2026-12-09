@@ -1,0 +1,79 @@
+--- a/SwanVertlist.f90
++++ b/SwanVertlist.f90
+@@ -113,6 +113,9 @@
+     integer, dimension(:)  , allocatable :: fill     ! auxiliary ptr array
+     integer, dimension(:)  , allocatable :: level    ! graph levels
+     integer, dimension(:)  , allocatable :: pos      ! vertex position in vlist
++    integer(kind=8)                      :: seed     ! vertex-order experiment: state of the random number generator
++    character(len=20)                    :: seedtx   ! vertex-order experiment: SWAN_VERTEX_SEED, its first state
++    integer, dimension(:)  , allocatable :: order    ! vertex-order experiment: the new order
+     !
+     real, dimension(:,:), allocatable    :: dist     ! distance of each point with respect to reference point
+     !
+@@ -377,6 +380,66 @@
+        deallocate(fill)
+        !
+     enddo
++    !
++    ! vertex-order experiment: the levels that a parallel sweep needs to keep SWAN's
++    ! order of every two vertices of a cell. A vertex's level is one more than the
++    ! highest level of its neighbours that SWAN visits first. Visit the levels in turn,
++    ! each in a random order: a Fisher-Yates shuffle with the minimal standard
++    ! generator, which starts from SWAN_VERTEX_SEED, or 1. Each sweep becomes one front
++    !
++    seed = 1
++    call get_environment_variable ( 'SWAN_VERTEX_SEED', seedtx, status=istat )
++    if ( istat == 0 ) read (seedtx,*) seed
++    allocate (order(nverts), fcount(nverts+1), fill(nverts+1))
++    do swpdir = 1, nsweep
++       do j = 1, nverts
++          pos(flist(j,swpdir)) = j
++       enddo
++       nlevel = 0
++       do j = 1, nverts
++          k    = flist(j,swpdir)
++          lmax = 0
++          do jc = 1, vert(k)%noc
++             icell = vert(k)%cell(jc)%atti(CELLID)
++             v(1) = cell(icell)%atti(CELLV1)
++             v(2) = cell(icell)%atti(CELLV2)
++             v(3) = cell(icell)%atti(CELLV3)
++             do l = 1, 3
++                if ( pos(v(l)) < j ) lmax = max(lmax,level(v(l)))
++             enddo
++          enddo
++          level(k) = lmax + 1
++          nlevel   = max(nlevel,level(k))
++       enddo
++       fcount = 0
++       do k = 1, nverts
++          fcount(level(k)) = fcount(level(k)) + 1
++       enddo
++       fill(1) = 1
++       do l = 1, nlevel
++          fill(l+1) = fill(l) + fcount(l)
++       enddo
++       fcount(1:nlevel+1) = fill(1:nlevel+1)
++       do j = 1, nverts
++          k = flist(j,swpdir)
++          order(fill(level(k))) = k
++          fill(level(k)) = fill(level(k)) + 1
++       enddo
++       do l = 1, nlevel
++          do j = fcount(l+1)-1, fcount(l)+1, -1
++             seed = mod( 48271_8*seed, 2147483647_8 )
++             k    = fcount(l) + int( mod( seed, int(j-fcount(l)+1,8) ) )
++             itmp     = order(j)
++             order(j) = order(k)
++             order(k) = itmp
++          enddo
++       enddo
++       flist(:,swpdir) = order
++       nfront(swpdir)  = 1
++       fptr(1,swpdir)  = 1
++       fptr(2,swpdir)  = nverts + 1
++    enddo
++    deallocate (order, fcount, fill)
+ !FXFRO    ! first, determine number of threads
+ !FXFRO    !
+ !FXFRO    nth = 1

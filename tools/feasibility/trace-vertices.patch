@@ -1,0 +1,45 @@
+--- a/SwanCompUnstruc.f90
++++ b/SwanCompUnstruc.f90
+@@ -170,6 +170,7 @@
+     integer                               :: ve        ! vertex of end of present face
+     integer, dimension(2)                 :: vu        ! upwave vertices in present cell
+     integer, dimension(24)                :: wwint     ! counters for 4 wave-wave interactions (see routine FAC4WW)
++    logical, save                         :: trmesh = .false. ! vertex-order experiment: whether the mesh is traced
+     !
+     integer, dimension(:), allocatable    :: idcmax    ! maximum frequency-dependent counter in directional space
+     integer, dimension(:), allocatable    :: idcmin    ! minimum frequency-dependent counter in directional space
+@@ -325,6 +326,26 @@
+     vert => gridobject%vert_grid
+     cell => gridobject%cell_grid
+     !
++    ! vertex-order experiment: trace the cells, each vertex's boundary marker and each
++    ! sweep's vertex list once, then each call, and below each vertex as it is visited
++    !
++    if ( .not.trmesh ) then
++       trmesh = .true.
++       write (0,'(a,2i8)') 'MESH', nverts, ncells
++       do icell = 1, ncells
++          write (0,'(a,4i8)') 'CELL', icell, cell(icell)%atti(CELLV1), cell(icell)%atti(CELLV2), cell(icell)%atti(CELLV3)
++       enddo
++       do ivert = 1, nverts
++          write (0,'(a,2i8)') 'VERT', ivert, vert(ivert)%atti(VMARKER)
++       enddo
++       do swpdir = 1, nsweep
++          do kvert = 1, nverts
++             write (0,'(a,3i8)') 'VLIST', swpdir, kvert, vlist(kvert,swpdir)
++          enddo
++       enddo
++    endif
++    write (0,'(a,i8)') 'STEP', it
++    !
+     ! some initializations
+     !
+     ICMAX  = 3         ! stencil size
+@@ -848,6 +869,7 @@
+ !FXFRO             vertloop: do kvert = fronts(ifront), fronte(ifront)
+                 !
+                 ivert = flist(kvert,swpdir)
++                write (0,'(a,4i8,l2)') 'VISIT', iter, swpdir, ifront, ivert, vert(ivert)%active
+ !FXFRO                ivert = vlist(kvert,swpdir)
+ !ADC                !
+ !ADC                ! allow SWAN to handle wave refraction as a nodal attribute

@@ -1,0 +1,91 @@
+{
+ "workload": "wind",
+ "size": "tiny",
+ "note": "Checks the wind runs' physics (WIND, DIA) on every build on --size tiny inputs. Not a timing.",
+ "reps": 1,
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 2
+    }
+   ],
+   "family": ""
+  },
+  {
+   "name": "omp-1x2",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 2,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp"
+  },
+  {
+   "name": "omp-1x4",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 4,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp"
+  },
+  {
+   "name": "mpi-1x2",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi"
+  },
+  {
+   "name": "mpi-1x4",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 1,
+     "ranks": 4,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi"
+  },
+  {
+   "name": "bcuda-cpu",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 2
+    }
+   ],
+   "family": "bcuda-cpu"
+  },
+  {
+   "name": "gpu-2-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 2
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  }
+ ]
+}

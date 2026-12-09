@@ -1,0 +1,48 @@
+{
+ "workload": "wind",
+ "note": "An extension: the ensemble's best configurations (--select-from stage 1b's records, then stage 1's) on the runs with wind, twice each.",
+ "reps": 2,
+ "cooldown": {
+  "cpu_c": 65,
+  "gpu_c": 60,
+  "max_wait": 180
+ },
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 19
+    }
+   ],
+   "family": "",
+   "note": "the study's way: a CPU but one, unpinned"
+  },
+  {
+   "name": "serial-best",
+   "best_of": "serial",
+   "rank": 1
+  },
+  {
+   "name": "omp-best",
+   "best_of": "omp",
+   "rank": 1
+  },
+  {
+   "name": "bcuda-cpu-best",
+   "best_of": "bcuda-cpu",
+   "rank": 1
+  },
+  {
+   "name": "gpu-best",
+   "best_of": "gpu",
+   "rank": 1
+  },
+  {
+   "name": "hybrid-best",
+   "best_of": "hybrid",
+   "rank": 1
+  }
+ ]
+}

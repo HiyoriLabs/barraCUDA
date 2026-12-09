@@ -1,0 +1,83 @@
+{
+ "workload": "ensemble",
+ "note": "Stage 1b, an extension: the two best of each family whose two best are within stage 1's noise (--select-from its records, --configs swan and those families' entries), once on the ensemble as the study runs it.",
+ "reps": 1,
+ "cooldown": {
+  "cpu_c": 65,
+  "gpu_c": 60,
+  "max_wait": 180
+ },
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 19
+    }
+   ],
+   "family": "",
+   "note": "the study's way: a CPU but one, unpinned"
+  },
+  {
+   "name": "serial-1",
+   "best_of": "serial",
+   "rank": 1
+  },
+  {
+   "name": "serial-2",
+   "best_of": "serial",
+   "rank": 2
+  },
+  {
+   "name": "omp-1",
+   "best_of": "omp",
+   "rank": 1
+  },
+  {
+   "name": "omp-2",
+   "best_of": "omp",
+   "rank": 2
+  },
+  {
+   "name": "mpi-1",
+   "best_of": "mpi",
+   "rank": 1
+  },
+  {
+   "name": "mpi-2",
+   "best_of": "mpi",
+   "rank": 2
+  },
+  {
+   "name": "bcuda-cpu-1",
+   "best_of": "bcuda-cpu",
+   "rank": 1
+  },
+  {
+   "name": "bcuda-cpu-2",
+   "best_of": "bcuda-cpu",
+   "rank": 2
+  },
+  {
+   "name": "gpu-1",
+   "best_of": "gpu",
+   "rank": 1
+  },
+  {
+   "name": "gpu-2",
+   "best_of": "gpu",
+   "rank": 2
+  },
+  {
+   "name": "hybrid-1",
+   "best_of": "hybrid",
+   "rank": 1
+  },
+  {
+   "name": "hybrid-2",
+   "best_of": "hybrid",
+   "rank": 2
+  }
+ ]
+}

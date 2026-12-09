@@ -1,0 +1,46 @@
+# Python tooling configuration for tools/.
+#
+# The lint rules find defects rather than enforce a house style. mypy checks
+# the bodies of unannotated functions too (check_untyped_defs), without
+# demanding annotations.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "F",    # pyflakes: undefined names, unused imports
+    "E9",   # syntax and IO errors
+    "B",    # bugbear: mutable defaults and similar traps
+    "PIE",  # small correctness checks
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["tools"]
+# The tools import each other as top-level modules, as they do when run, and
+# the tests import the corpus generators from tests/corpus.
+mypy_path = "tools:tests/corpus"
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_configs = true
+no_implicit_optional = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+testpaths = ["tools/tests"]
+
+[tool.coverage.run]
+# Measure every file in tools/, including the ones that no test imports, and
+# the tools that the tests run as child processes.
+source = ["tools"]
+patch = ["subprocess"]
+
+[tool.coverage.report]
+# tools/ has no __init__.py; without this, unrun files go unreported.
+include_namespace_packages = true
+# Count every line, including `# pragma: no cover` ones.
+exclude_lines = []
+# Tests are measured but do not count towards the gate.
+omit = ["tools/tests/*"]

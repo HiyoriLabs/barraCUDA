@@ -1,0 +1,97 @@
+! BarraCUDA
+! Copyright (C) 2026 Chris Guagliano (Hiyori Labs)
+!
+! SPDX-License-Identifier: GPL-3.0-or-later
+
+! Fortran expressions whose rounding the port reproduces, for the
+! differential tests. tests/differential/CMakeLists.txt fills in the CASEs.
+module differential_expressions
+    use iso_c_binding, only: c_float, c_double, c_int
+    implicit none
+contains
+    ! x**n with n a constant, one CASE per exponent.
+    function ref_powi_float(x, n) result(r) bind(c, name="ref_powi_float")
+        real(c_float), value :: x
+        integer(c_int), value :: n
+        real(c_float) :: r
+        select case (n)
+@power_cases@
+        case default
+            r = 0.
+        end select
+    end function
+
+    function ref_powi_double(x, n) result(r) bind(c, name="ref_powi_double")
+        real(c_double), value :: x
+        integer(c_int), value :: n
+        real(c_double) :: r
+        select case (n)
+@power_cases@
+        case default
+            r = 0.d0
+        end select
+    end function
+
+    ! x**k with k an integer variable.
+    function ref_powi_float_variable(x, k) result(r) bind(c, name="ref_powi_float_variable")
+        real(c_float), value :: x
+        integer(c_int), value :: k
+        real(c_float) :: r
+        r = x**k
+    end function
+
+    function ref_powi_double_variable(x, k) result(r) bind(c, name="ref_powi_double_variable")
+        real(c_double), value :: x
+        integer(c_int), value :: k
+        real(c_double) :: r
+        r = x**k
+    end function
+
+    ! x**2. with a real exponent, as in SINTGRL's KM_WAM.
+    function ref_square_real_exponent(x) result(r) bind(c, name="ref_square_real_exponent")
+        real(c_float), value :: x
+        real(c_float) :: r
+        r = x**2.
+    end function
+
+    function ref_nint(x) result(r) bind(c, name="ref_nint")
+        real(c_float), value :: x
+        integer(c_int) :: r
+        r = nint(x)
+    end function
+
+    function ref_floor(a) result(r) bind(c, name="ref_floor")
+        real(c_float), value :: a
+        integer(c_int) :: r
+        r = floor(a)
+    end function
+
+    function ref_mod(a, p) result(r) bind(c, name="ref_mod")
+        real(c_float), value :: a, p
+        real(c_float) :: r
+        r = mod(a, p)
+    end function
+
+    function ref_modulo(a, p) result(r) bind(c, name="ref_modulo")
+        real(c_float), value :: a, p
+        real(c_float) :: r
+        r = modulo(a, p)
+    end function
+
+    function ref_modulo_int(a, p) result(r) bind(c, name="ref_modulo_int")
+        integer(c_int), value :: a, p
+        integer(c_int) :: r
+        r = modulo(a, p)
+    end function
+
+    function ref_sign(a, b) result(r) bind(c, name="ref_sign")
+        real(c_float), value :: a, b
+        real(c_float) :: r
+        r = sign(a, b)
+    end function
+    function ref_ceiling(a) result(r) bind(c, name="ref_ceiling")
+        real(c_float), value :: a
+        integer(c_int) :: r
+        r = ceiling(a)
+    end function
+end module

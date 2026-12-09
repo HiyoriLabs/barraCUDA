@@ -1,0 +1,3 @@
+# The owner reviews every change to main: the protect-main ruleset requires a
+# pull request with a code owner's approval.
+* @Chrisguagliano

@@ -1,0 +1,20 @@
+--- a/SwanVertlist.f90
++++ b/SwanVertlist.f90
+@@ -377,6 +377,17 @@
+        deallocate(fill)
+        !
+     enddo
++    !
++    ! vertex-order experiment: visit the vertices in the order of the vertex list,
++    ! ignoring the graph levels, as SWAN's -fixfront build does on one thread.
++    ! Each sweep becomes one front
++    !
++    do swpdir = 1, nsweep
++       flist(:,swpdir) = vlist(:,swpdir)
++       nfront(swpdir)  = 1
++       fptr(1,swpdir)  = 1
++       fptr(2,swpdir)  = nverts + 1
++    enddo
+ !FXFRO    ! first, determine number of threads
+ !FXFRO    !
+ !FXFRO    nth = 1

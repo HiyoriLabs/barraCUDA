@@ -1,0 +1,48 @@
+# C++ and CUDA formatting. The clang-format version is pinned in
+# requirements/cpu.in, so every machine formats alike.
+#
+# Two settings are deliberate:
+#
+#   ReflowComments: Never
+#       Comments explain why, and they are wrapped by hand. Rewrapping them
+#       turns small edits into noisy diffs.
+#
+#   AlignConsecutive*: None
+#       Ported numerics sometimes line up related terms by hand. With
+#       alignment off, that stays the author's choice.
+
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++20
+
+ColumnLimit: 100
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -4
+ContinuationIndentWidth: 4
+
+ReflowComments: Never
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignConsecutiveMacros: None
+AlignTrailingComments:
+  Kind: Never
+
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+
+DerivePointerAlignment: false
+PointerAlignment: Left
+NamespaceIndentation: None
+FixNamespaceComments: true
+SeparateDefinitionBlocks: Leave
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+
+# A file's own header comes first, then a blank line, then the rest, which
+# shows that each header compiles on its own.
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve

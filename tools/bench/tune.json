@@ -1,0 +1,533 @@
+{
+ "workload": "tune",
+ "note": "Stage 1: every candidate once, on the ensemble's jobs stopped after two iterations a run, in two windows (--configs), each with swan and swan-end at its two ends, whose difference within each window gives stage 1's noise.",
+ "reps": 1,
+ "cooldown": {
+  "cpu_c": 65,
+  "gpu_c": 60,
+  "max_wait": 180
+ },
+ "baseline": [
+  "swan",
+  "swan-end"
+ ],
+ "configs": [
+  {
+   "name": "swan",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 19
+    }
+   ],
+   "family": "",
+   "note": "the study's way: a CPU but one, unpinned"
+  },
+  {
+   "name": "swan-19",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 19
+    }
+   ],
+   "family": "serial",
+   "note": "the study's way as a candidate, measured in its family's window"
+  },
+  {
+   "name": "swan-20",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 20
+    }
+   ],
+   "family": "serial"
+  },
+  {
+   "name": "swan-16",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 16
+    }
+   ],
+   "family": "serial"
+  },
+  {
+   "name": "swan-14-core",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 14,
+     "placement": "physical"
+    }
+   ],
+   "family": "serial",
+   "note": "one a core: the P cores' first threads and the E cores"
+  },
+  {
+   "name": "swan-20-thread",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 20,
+     "placement": "physical"
+    }
+   ],
+   "family": "serial",
+   "note": "one a hardware thread"
+  },
+  {
+   "name": "swan-12-p",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 12,
+     "placement": "p-first"
+    }
+   ],
+   "family": "serial",
+   "note": "both threads of each P core, none on the E cores"
+  },
+  {
+   "name": "swan-6-p",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 6,
+     "placement": "physical"
+    }
+   ],
+   "family": "serial",
+   "note": "one a P core, none on the E cores"
+  },
+  {
+   "name": "omp-10x2",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 10,
+     "threads": 2,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "note": "pairs in core order: P first threads, E, P second threads"
+  },
+  {
+   "name": "omp-10x2-smt",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 10,
+     "threads": 2,
+     "placement": "p-first",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "note": "a P core's two threads, or two E cores"
+  },
+  {
+   "name": "omp-7x2",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 7,
+     "threads": 2,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "note": "one thread a core"
+  },
+  {
+   "name": "omp-6x2-p",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 6,
+     "threads": 2,
+     "placement": "p-first",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "note": "a P core's two threads each, no E cores"
+  },
+  {
+   "name": "omp-3x4-p",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 3,
+     "threads": 4,
+     "placement": "p-first",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "note": "two P cores each, no E cores"
+  },
+  {
+   "name": "omp-5x4",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 5,
+     "threads": 4,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp"
+  },
+  {
+   "name": "omp-2x10",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 2,
+     "threads": 10,
+     "placement": "physical",
+     "bind": "close"
+    }
+   ],
+   "family": "omp"
+  },
+  {
+   "name": "omp-1x20",
+   "pools": [
+    {
+     "program": "swan-omp",
+     "workers": 1,
+     "threads": 20,
+     "placement": "any",
+     "bind": "close"
+    }
+   ],
+   "family": "omp",
+   "note": "one process on every thread, unpinned"
+  },
+  {
+   "name": "mpi-7x2",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 7,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "note": "one rank a core"
+  },
+  {
+   "name": "mpi-3x4",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 3,
+     "ranks": 4,
+     "placement": "physical",
+     "bind": "core"
+    }
+   ],
+   "family": "mpi",
+   "note": "one rank a core, 12 cores"
+  },
+  {
+   "name": "mpi-10x2-thread",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 10,
+     "ranks": 2,
+     "placement": "physical",
+     "bind": "hwthread"
+    }
+   ],
+   "family": "mpi",
+   "note": "one rank a hardware thread"
+  },
+  {
+   "name": "mpi-5x4-thread",
+   "pools": [
+    {
+     "program": "swan-mpi",
+     "workers": 5,
+     "ranks": 4,
+     "placement": "physical",
+     "bind": "hwthread"
+    }
+   ],
+   "family": "mpi",
+   "note": "one rank a hardware thread"
+  },
+  {
+   "name": "bcuda-cpu-19",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 19
+    }
+   ],
+   "family": "bcuda-cpu"
+  },
+  {
+   "name": "bcuda-cpu-14-core",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 14,
+     "placement": "physical"
+    }
+   ],
+   "family": "bcuda-cpu"
+  },
+  {
+   "name": "bcuda-cpu-20-thread",
+   "pools": [
+    {
+     "program": "bcuda-cpu",
+     "workers": 20,
+     "placement": "physical"
+    }
+   ],
+   "family": "bcuda-cpu"
+  },
+  {
+   "name": "gpu-1",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 1
+    }
+   ],
+   "family": "gpu",
+   "note": "one run at a time"
+  },
+  {
+   "name": "gpu-4-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 4
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-8-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 8
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-10-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 10
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-12-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 12
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-16-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 16
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-20-mps",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 20
+    }
+   ],
+   "family": "gpu",
+   "mps": true
+  },
+  {
+   "name": "gpu-8-shared",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 8
+    }
+   ],
+   "family": "gpu",
+   "note": "time-sliced, without MPS"
+  },
+  {
+   "name": "hybrid-16+8e",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 16
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 8,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true
+  },
+  {
+   "name": "hybrid-16+8e-swan",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 16
+    },
+    {
+     "program": "swan",
+     "workers": 8,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true
+  },
+  {
+   "name": "hybrid-12+12",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 12
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 12,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true,
+   "note": "the E cores and four P cores' first threads"
+  },
+  {
+   "name": "hybrid-16+16",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 16
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 16
+    }
+   ],
+   "family": "hybrid",
+   "mps": true,
+   "note": "unpinned"
+  },
+  {
+   "name": "hybrid-10+8e",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 10
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 8,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true
+  },
+  {
+   "name": "hybrid-10+8e-swan",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 10
+    },
+    {
+     "program": "swan",
+     "workers": 8,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true
+  },
+  {
+   "name": "hybrid-8+12",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 8
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 12,
+     "placement": "e-first"
+    }
+   ],
+   "family": "hybrid",
+   "mps": true,
+   "note": "the E cores and four P cores' first threads"
+  },
+  {
+   "name": "hybrid-10+10",
+   "pools": [
+    {
+     "program": "bcuda-cuda",
+     "workers": 10
+    },
+    {
+     "program": "bcuda-cpu",
+     "workers": 10
+    }
+   ],
+   "family": "hybrid",
+   "mps": true,
+   "note": "unpinned"
+  },
+  {
+   "name": "swan-end",
+   "pools": [
+    {
+     "program": "swan",
+     "workers": 19
+    }
+   ],
+   "family": "",
+   "note": "swan at the window's other end: their difference is stage 1's noise"
+  }
+ ]
+}

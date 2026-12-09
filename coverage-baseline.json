@@ -1,0 +1,21 @@
+{
+  "_comment": "Floors, in percent, of the coverage gates in docs/coverage-policy.md. tools/coverage_gate.py reads them, and nothing else enforces a floor. Floors only go up, as a deliberate change. null marks a floor that is not set yet.",
+  "_history": [
+    "p0-ci: the policy's floors. CI enforces the python gate. It reports the cpu gate without enforcing it, because the unit and integration tests run 31% of its lines (_measurement); its branch floor waits for the gate's first full CI run.",
+    "cpu-coverage: from 30 November 2026, the cpu gate measures its unit, integration and differential tests together, and CI enforces its line and function floors on them (_measurement). Its branch floor still waits for the decision on GCC's exception branches.",
+    "cuda-coverage: the policy's cuda floors join, for the CUDA backend's host code in the cuda-coverage build on a GPU host, which measures its unit, integration and gpu tests together (_measurement)."
+  ],
+  "_measurement": "cpu: the coverage job's steps run locally at 71edba8 (p0-ci at 50a351c with cpu-coverage), with CI's GCC 13.3 and gcovr 8.6. Unit, integration and differential tests: 33996 of 35496 lines (95.77%), 1985 of 2026 functions (97.98%), 35400 of 58316 branches (60.70%). Each suite alone: unit 3010 lines (8.48%), integration 9918 (27.94%), differential 33662 (94.83%). Before, CI run 46391068166 at ead1429 (main at cb82277) measured 33336 of 35445 lines (94.05%) with all three. python: CI run 46391068166, with coverage.py 7.17.5: 1112 of 1113 lines (99.91%).",
+  "cpu": {
+    "line_min": 95,
+    "function_min": 95,
+    "branch_min": null
+  },
+  "cuda": {
+    "line_min": 95,
+    "function_min": 95
+  },
+  "python": {
+    "line_min": 95
+  }
+}
