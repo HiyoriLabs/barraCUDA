@@ -5,7 +5,7 @@
 
 cmake_minimum_required(VERSION 3.28)
 project(BarraCUDA
-    VERSION 0.0.0
+    VERSION 1.0.0
     DESCRIPTION "CUDA port of SWAN 41.51 with bitwise parity"
     LANGUAGES C CXX)
 

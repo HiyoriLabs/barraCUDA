@@ -5,7 +5,6 @@
 <h3 align="center">SWAN on the GPU. Same answers, to the last bit.</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-beta-f77f00?style=for-the-badge" alt="Status: beta">
   <img src="https://img.shields.io/badge/parity-bit--for--bit-00b4d8?style=for-the-badge" alt="Parity: bit-for-bit">
   <img src="https://img.shields.io/badge/SWAN-41.51-3a0ca3?style=for-the-badge" alt="SWAN 41.51">
   <img src="https://img.shields.io/badge/coverage_floor-95%25-2a9d8f?style=for-the-badge" alt="Coverage floor: 95%">
@@ -212,8 +211,8 @@ flowchart LR
 
 ## Status
 
-**Beta.** Complete for SWAN 41.51 within the scope below. Verified on one
-machine so far: [benchmark your GPU](#benchmark-your-gpu).
+Complete for SWAN 41.51 within the scope below. Verified on one machine so
+far: [benchmark your GPU](#benchmark-your-gpu).
 
 Out of scope:
 
